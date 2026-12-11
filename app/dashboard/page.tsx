@@ -1102,12 +1102,12 @@ export default function Dashboard() {
                 <div className="hero-copy">
                   <p className="hero-kicker">WALAIKUMSALAM W.R.B· {monthLabel}</p>
                   <h2>
-                    Redbox Absen
+                    Redbox Abesen Live Host
                     <br />
                     <em>Real Time Kalo Di Update.</em>
                   </h2>
                   <p className="hero-sub">
-                    KLIK DATA HOST TEH CEK REKAPAN INSTAN
+                    Scroll
                   </p>
                 </div>
                 <div className="hero-actions">
