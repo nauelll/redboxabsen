@@ -3172,3 +3172,50 @@ tbody tr:hover {
   .attendance-guide-copy h3 { font-size: 16px; }
   .attendance-guide-copy p:last-child { font-size: 12px; }
 }
+
+
+/* Mobile navigation: keep all dashboard tabs readable, including Music Settings */
+@media (max-width: 760px) {
+  .mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mobile-tab-btn {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 9px 8px;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-tab-btn > svg {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+  }
+
+  .mobile-tab-btn > span:not(.nav-count-badge) {
+    min-width: 0;
+    white-space: normal;
+  }
+
+  .mobile-tab-btn .nav-count-badge {
+    flex: 0 0 auto;
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-tabs { gap: 7px; }
+  .mobile-tab-btn { min-height: 46px; padding: 8px 6px; gap: 5px; font-size: 11.5px; }
+}
