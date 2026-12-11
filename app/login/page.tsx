@@ -7,62 +7,25 @@ import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
-  Clock3,
   Eye,
   EyeOff,
-  HeartPulse,
   Loader2,
   LockKeyhole,
   LogOut,
-  Palmtree,
   ShieldCheck,
 } from "lucide-react";
 import LaunchSplash from "@/components/LaunchSplash";
-
-const SHIFT_PREVIEWS = [
-  {
-    key: "full",
-    label: "Shift Full",
-    detail: "Durasi operasional penuh · Target harian tercapai",
-    icon: CheckCircle2,
-    tone: "green",
-  },
-  {
-    key: "four_hours",
-    label: "Shift 4 Jam",
-    detail: "Sesi paruh waktu · Tercatat otomatis di laporan",
-    icon: Clock3,
-    tone: "yellow",
-  },
-  {
-    key: "holiday",
-    label: "Libur Terjadwal",
-    detail: "Hari istirahat resmi host live REDBOX",
-    icon: Palmtree,
-    tone: "red",
-  },
-  {
-    key: "sick",
-    label: "Izin Sakit",
-    detail: "Ketidakhadiran dengan catatan keterangan",
-    icon: HeartPulse,
-    tone: "blue",
-  },
-] as const;
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [activePreview, setActivePreview] = useState<string>("full");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [existingUser, setExistingUser] = useState<{
     email: string;
     isAdmin: boolean;
   } | null>(null);
-  const [logoFailed, setLogoFailed] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -155,78 +118,17 @@ export default function LoginPage() {
       <LaunchSplash subtitle="Menyiapkan Menu Masuk Utama" durationMs={600} />
 
       <div className="entry-grid">
-        {/* Left Editorial Showcase Panel */}
+        {/* Minimal dark panel: keep only the public dashboard shortcut */}
         <motion.section
           className="entry-showcase"
           initial={{ opacity: 0, x: -18 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          aria-label="Akses dashboard publik"
         >
           <div className="entry-showcase-bg" />
-          <div className="entry-showcase-inner">
-            <div className="entry-brand">
-              {logoFailed ? (
-                <div className="entry-logo-fallback">RB</div>
-              ) : (
-                <img
-                  className="entry-logo"
-                  src="/redbox-logo.png"
-                  alt="Logo REDBOX"
-                  referrerPolicy="no-referrer"
-                  onError={() => setLogoFailed(true)}
-                />
-              )}
-              <div>
-                <strong>REDBOX</strong>
-                <span>Live Attendance Studio</span>
-              </div>
-            </div>
-
-            <div className="entry-hero">
-              <p className="entry-kicker">Operasional Host · Live Studio</p>
-              <h1>
-                Kontrol kehadiran{" "}
-                <br />
-                dengan <em>presisi studio.</em>
-              </h1>
-              <p className="entry-lead">
-                Pantau jadwal siaran, status shift harian, pengajuan foto profil
-                host, dan ekspor laporan bulanan A4 dalam satu ruang kerja terintegrasi.
-              </p>
-            </div>
-
-            <div
-              className="entry-preview-list"
-              role="tablist"
-              aria-label="Pratinjau status shift"
-            >
-              {SHIFT_PREVIEWS.map((item) => {
-                const Icon = item.icon;
-                const selected = activePreview === item.key;
-                return (
-                  <motion.button
-                    key={item.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={selected}
-                    onClick={() => setActivePreview(item.key)}
-                    whileHover={{ x: 4 }}
-                    whileTap={{ scale: 0.99 }}
-                    className={`entry-preview-item ${selected ? "active" : ""}`}
-                  >
-                    <span className={`entry-preview-icon ${item.tone}`}>
-                      <Icon size={16} />
-                    </span>
-                    <span className="entry-preview-copy">
-                      <strong>{item.label}</strong>
-                      <small>{item.detail}</small>
-                    </span>
-                  </motion.button>
-                );
-              })}
-            </div>
-
-            <div className="entry-showcase-foot">
+          <div className="entry-showcase-inner entry-showcase-minimal">
+            <div className="entry-showcase-foot entry-showcase-minimal-foot">
               <button
                 type="button"
                 className="entry-public-link"
@@ -235,9 +137,6 @@ export default function LoginPage() {
                 <span>Buka Dashboard Publik</span>
                 <ArrowUpRight size={16} />
               </button>
-              <span className="entry-foot-meta">
-                Laporan A4 Landscape · Sinkronisasi Realtime
-              </span>
             </div>
           </div>
         </motion.section>
