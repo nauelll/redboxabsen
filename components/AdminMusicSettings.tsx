@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Check, Loader2, Music2, Trash2, Upload, Volume2 } from "lucide-react";
+import { Check, Loader2, Music2, Trash2, Upload, Volume2, Play, ListMusic } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type MusicTrack = { id: string; path: string; url: string; title: string };
@@ -195,60 +195,102 @@ export default function AdminMusicSettings() {
   }
 
   return (
-    <section className="panel" style={{ maxWidth: 820, margin: "0 auto" }}>
-      <div className="panel-heading">
-        <div>
-          <p className="panel-kicker">Pengaturan Website</p>
-          <h3 style={{ display: "flex", alignItems: "center", gap: 9 }}>
-            <Music2 size={19} /> Background Music
-          </h3>
+    <section className="panel admin-music-panel">
+      <div className="admin-music-heading">
+        <div className="admin-music-title">
+          <span className="admin-music-title-icon"><Music2 size={20} /></span>
+          <div>
+            <p className="panel-kicker">Pengaturan Website</p>
+            <h3>Background Music</h3>
+            <p className="admin-music-subtitle">Atur musik yang diputar di seluruh halaman website REDBOX.</p>
+          </div>
         </div>
-        <span className="panel-icon"><Volume2 size={18} /></span>
+        <span className={`admin-music-status ${form.enabled ? "is-on" : "is-off"}`}>
+          <span /> {form.enabled ? "Musik aktif" : "Musik nonaktif"}
+        </span>
       </div>
-      <p className="muted" style={{ margin: "8px 0 22px", lineHeight: 1.7 }}>
-        Musik berlaku di semua halaman. Unggah beberapa MP3 untuk membuat playlist, lalu pilih lagu aktif.
-        Browser dapat meminta pengunjung menekan Play jika autoplay diblokir.
-      </p>
+
       {loading ? (
-        <div className="activity-empty"><Loader2 className="spin-icon" size={18} /> Memuat pengaturan musik...</div>
+        <div className="admin-music-loading"><Loader2 className="spin-icon" size={18} /> Memuat pengaturan musik...</div>
       ) : (
-        <form onSubmit={saveSettings} className="entry-form">
-          <label className="music-toggle-row" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: 15, borderRadius: 12, background: "rgba(128,128,128,.08)" }}>
-            <span>
-              <b>Aktifkan musik website</b>
-              <small style={{ display: "block", opacity: .7, marginTop: 4 }}>Musik akan tersedia bagi semua pengunjung</small>
-            </span>
-            <input type="checkbox" checked={form.enabled} onChange={(e) => setForm({ ...form, enabled: e.target.checked })} style={{ width: 20, height: 20, accentColor: "#dc2626" }} />
-          </label>
+        <form onSubmit={saveSettings} className="admin-music-form">
+          <div className="admin-music-card music-enable-card">
+            <div className="admin-music-card-copy">
+              <span className="admin-music-card-icon"><Volume2 size={18} /></span>
+              <div>
+                <b>Aktifkan musik website</b>
+                <small>Musik tersedia untuk semua pengunjung saat fitur ini aktif.</small>
+              </div>
+            </div>
+            <label className="admin-music-switch" aria-label="Aktifkan musik website">
+              <input type="checkbox" checked={form.enabled} onChange={(e) => setForm({ ...form, enabled: e.target.checked })} />
+              <span />
+            </label>
+          </div>
 
-          <label>Volume awal · {form.volume}%
-            <input type="range" min="0" max="100" value={form.volume} onChange={(e) => setForm({ ...form, volume: Number(e.target.value) })} />
-          </label>
+          <div className="admin-music-card admin-music-volume">
+            <div className="admin-music-section-head">
+              <div>
+                <b>Volume awal</b>
+                <small>Atur tingkat suara saat musik mulai diputar.</small>
+              </div>
+              <strong>{form.volume}%</strong>
+            </div>
+            <input className="admin-music-range" type="range" min="0" max="100" value={form.volume} onChange={(e) => setForm({ ...form, volume: Number(e.target.value) })} />
+            <div className="admin-music-range-labels"><span>Hening</span><span>Maksimal</span></div>
+          </div>
 
-          <label>Unggah lagu (MP3, OGG, WAV, AAC · maksimal 20 MB per lagu)
-            <input type="file" accept="audio/*" multiple onChange={uploadTracks} disabled={uploading || saving} />
-          </label>
-          {(uploading || saving) && (
-            <p className="muted"><Loader2 size={15} className="spin-icon" /> {uploading ? "Mengunggah lagu..." : "Menyimpan..."}</p>
-          )}
+          <div className="admin-music-card admin-music-upload">
+            <div className="admin-music-section-head">
+              <div>
+                <b>Tambah lagu ke playlist</b>
+                <small>MP3, OGG, WAV, atau AAC · maksimal 20 MB per lagu.</small>
+              </div>
+              <span className="admin-music-upload-icon"><Upload size={18} /></span>
+            </div>
+            <label className="admin-music-dropzone">
+              <input type="file" accept="audio/*" multiple onChange={uploadTracks} disabled={uploading || saving} />
+              <span className="admin-music-upload-symbol"><Upload size={20} /></span>
+              <b>{uploading ? "Sedang mengunggah lagu..." : "Pilih file audio"}</b>
+              <small>{uploading ? "Mohon tunggu, jangan tutup halaman." : "Ketuk untuk memilih satu atau beberapa file."}</small>
+            </label>
+            {(uploading || saving) && (
+              <p className="admin-music-progress"><Loader2 size={15} className="spin-icon" /> {uploading ? "Mengunggah lagu..." : "Menyimpan perubahan..."}</p>
+            )}
+          </div>
 
-          <div className="panel" style={{ padding: 14, border: "1px solid var(--line)", borderRadius: 12 }}>
-            <b>Playlist ({form.tracks.length} lagu)</b>
+          <div className="admin-music-card admin-music-playlist">
+            <div className="admin-music-section-head">
+              <div>
+                <b>Playlist musik</b>
+                <small>{form.tracks.length} lagu tersimpan · pilih satu lagu untuk diputar.</small>
+              </div>
+              <span className="admin-music-count"><ListMusic size={15} /> {form.tracks.length}</span>
+            </div>
             {form.tracks.length === 0 ? (
-              <p className="muted">Belum ada lagu yang diunggah.</p>
+              <div className="admin-music-empty">
+                <Music2 size={22} />
+                <b>Playlist masih kosong</b>
+                <span>Unggah file audio untuk mulai membuat playlist.</span>
+              </div>
             ) : (
-              <div style={{ display: "grid", gap: 8, marginTop: 12 }}>
-                {form.tracks.map((track) => {
+              <div className="admin-music-track-list">
+                {form.tracks.map((track, index) => {
                   const active = form.track_url === track.url;
                   return (
-                    <div key={track.id} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, padding: 10, borderRadius: 9, background: active ? "rgba(220,38,38,.08)" : "rgba(128,128,128,.06)" }}>
-                      <div style={{ minWidth: 0 }}>
-                        <b style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{track.title}</b>
-                        <small className="muted">{active ? "Lagu aktif" : "Tersimpan"}</small>
+                    <div key={track.id} className={`admin-music-track ${active ? "is-active" : ""}`}>
+                      <span className="admin-music-track-number">{active ? <Volume2 size={16} /> : String(index + 1).padStart(2, "0")}</span>
+                      <div className="admin-music-track-info">
+                        <b title={track.title}>{track.title}</b>
+                        <small>{active ? "Sedang dipilih sebagai lagu aktif" : "Tersimpan di playlist"}</small>
                       </div>
-                      <div style={{ display: "flex", gap: 6, flexShrink: 0 }}>
-                        {!active && <button type="button" className="icon-btn" disabled={saving || uploading} onClick={() => chooseTrack(track)}>Pilih</button>}
-                        <button type="button" className="icon-btn danger-outline" disabled={saving || uploading} onClick={() => deleteTrack(track)} aria-label={`Hapus ${track.title}`}><Trash2 size={15} /></button>
+                      <div className="admin-music-track-actions">
+                        {active ? (
+                          <span className="admin-music-active-label"><Check size={14} /> Aktif</span>
+                        ) : (
+                          <button type="button" className="admin-music-select-btn" disabled={saving || uploading} onClick={() => chooseTrack(track)}><Play size={14} /> Pilih lagu</button>
+                        )}
+                        <button type="button" className="admin-music-delete-btn" disabled={saving || uploading} onClick={() => deleteTrack(track)} aria-label={`Hapus ${track.title}`} title="Hapus lagu"><Trash2 size={15} /></button>
                       </div>
                     </div>
                   );
@@ -257,23 +299,25 @@ export default function AdminMusicSettings() {
             )}
           </div>
 
-          <details>
-            <summary style={{ cursor: "pointer", fontWeight: 600 }}>Atau gunakan URL audio eksternal</summary>
-            <label>URL file audio
-              <input type="url" value={form.track_url} onChange={(e) => setForm({ ...form, track_url: e.target.value })} placeholder="https://domain.com/audio.mp3" />
-            </label>
-            <label>Judul lagu
-              <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="REDBOX Store Music" maxLength={80} />
-            </label>
+          <details className="admin-music-advanced">
+            <summary>Pengaturan lanjutan · URL audio eksternal</summary>
+            <div className="admin-music-advanced-fields">
+              <label>URL file audio
+                <input type="url" value={form.track_url} onChange={(e) => setForm({ ...form, track_url: e.target.value })} placeholder="https://domain.com/audio.mp3" />
+              </label>
+              <label>Judul lagu
+                <input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} placeholder="REDBOX Store Music" maxLength={80} />
+              </label>
+            </div>
           </details>
 
-          <div className="form-actions">
-            <button type="submit" className="primary-btn" disabled={saving || uploading}>
-              {saving ? <Loader2 size={16} className="spin-icon" /> : <Check size={16} />}
+          <div className="admin-music-footer">
+            {notice && <p className="admin-music-notice" role="status">{notice}</p>}
+            <button type="submit" className="primary-btn admin-music-save" disabled={saving || uploading}>
+              {saving ? <Loader2 size={17} className="spin-icon" /> : <Check size={17} />}
               <span>{saving ? "Menyimpan..." : "Simpan Pengaturan Musik"}</span>
             </button>
           </div>
-          {notice && <p className="notice" role="status">{notice}</p>}
         </form>
       )}
     </section>
