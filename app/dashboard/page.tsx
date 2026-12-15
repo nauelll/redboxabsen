@@ -1166,11 +1166,13 @@ export default function Dashboard() {
                 <div className="hero-glow" />
                 <div className="hero-copy">
                   <p className="hero-kicker">Redbox OFficial /  LIVE HOST · {monthLabel}</p>
-                  <h2>
-                    REDBOX Live Market Place
-                    <br />
-                    <em>real-time.kalo di update</em>
-                  </h2>
+                  <div className="hero-marquee" aria-label="REDBOX Live Market Place">
+                    <div className="hero-marquee-track">
+                      <span>REDBOX <i>Live Market Place</i></span>
+                      <span aria-hidden="true">REDBOX <i>Live Market Place</i></span>
+                    </div>
+                  </div>
+                  <p className="hero-marquee-sub">Pantau aktivitas host secara real-time.</p>
                   <p className="hero-sub">
                     Ringkasan operasional host live Redbox.
                   </p>
