@@ -2270,8 +2270,9 @@ export default function Dashboard() {
         </AnimatePresence>
 
         {activeTab === "history" && (
-        {/* Attendance Log Panel */}
-        <section className="panel records-panel">
+          <>
+            {/* Attendance Log Panel */}
+            <section className="panel records-panel">
           <div className="records-head">
             <div>
               <p className="panel-kicker">Log Kehadiran</p>
@@ -2434,7 +2435,8 @@ export default function Dashboard() {
               </div>
             )}
           </div>
-        </section>
+            </section>
+          </>
         )}
 
         <footer className="app-footer">
