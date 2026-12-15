@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Sistem absensi dan manajemen performa host live REDBOX oleh Nauell Tech",
   applicationName: "REDBOX LIVE ATTENDANCE",
   manifest: "/manifest.webmanifest",
-  themeColor: "#dc2626",
+  themeColor: "#C62836",
   icons: {
     icon: [{ url: "/redbox-app-icon.svg", type: "image/svg+xml" }],
     shortcut: [{ url: "/redbox-app-icon.svg", type: "image/svg+xml" }],
