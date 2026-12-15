@@ -1148,14 +1148,14 @@ export default function Dashboard() {
                 <div className="hero-grid-pattern" />
                 <div className="hero-glow" />
                 <div className="hero-copy">
-                  <p className="hero-kicker">WALAIKUMSALAM W.R.B· {monthLabel}</p>
+                  <p className="hero-kicker">REDBOX OFFICIAL  /  LIVE ATTENDANCE · {monthLabel}</p>
                   <h2>
-                    Redbox Abesen Live Host
+                    REDBOX Live Attendance
                     <br />
-                    <em>Real Time Kalo Di Update.</em>
+                    <em>Pantau kehadiran tim secara real-time.</em>
                   </h2>
                   <p className="hero-sub">
-                    Scroll
+                    Ringkasan operasional host live dalam satu dashboard.
                   </p>
                 </div>
                 <div className="hero-actions">
