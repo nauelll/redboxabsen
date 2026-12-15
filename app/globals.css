@@ -3757,3 +3757,146 @@ html[data-theme="dark"] .history-panel {
   color: #F2F4F7;
   border-color: #383E48;
 }
+
+
+/* =========================================
+   REDBOX complete button color audit — dark mode
+   Centralized overrides for every dashboard action.
+   ========================================= */
+html[data-theme="dark"] .primary-btn,
+html[data-theme="dark"] .form-actions .primary-btn,
+html[data-theme="dark"] .modal-actions .primary-btn {
+  background: linear-gradient(135deg, #D33A48 0%, #A92331 100%) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #E0525F !important;
+  box-shadow: 0 6px 16px rgba(198,40,54,.24);
+}
+html[data-theme="dark"] .primary-btn:hover:not(:disabled),
+html[data-theme="dark"] .form-actions .primary-btn:hover:not(:disabled),
+html[data-theme="dark"] .modal-actions .primary-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #E34A58 0%, #BD2B3A 100%) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .secondary-btn,
+html[data-theme="dark"] .cancel-edit-btn,
+html[data-theme="dark"] .host-action-cancel,
+html[data-theme="dark"] .session-out-btn,
+html[data-theme="dark"] .pdf-inline-btn,
+html[data-theme="dark"] .reset-filter-btn,
+html[data-theme="dark"] .icon-btn,
+html[data-theme="dark"] .admin-music-select-btn,
+html[data-theme="dark"] .mobile-tab-btn,
+html[data-theme="dark"] .host-filter-btn {
+  background: #303640 !important;
+  color: #E9EDF3 !important;
+  border: 1px solid #4A5360 !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .secondary-btn:hover,
+html[data-theme="dark"] .cancel-edit-btn:hover,
+html[data-theme="dark"] .host-action-cancel:hover,
+html[data-theme="dark"] .session-out-btn:hover,
+html[data-theme="dark"] .pdf-inline-btn:hover,
+html[data-theme="dark"] .reset-filter-btn:hover,
+html[data-theme="dark"] .icon-btn:hover,
+html[data-theme="dark"] .admin-music-select-btn:hover:not(:disabled),
+html[data-theme="dark"] .mobile-tab-btn:hover:not(.active),
+html[data-theme="dark"] .host-filter-btn:hover {
+  background: #3D4652 !important;
+  color: #FFFFFF !important;
+  border-color: #778392 !important;
+}
+html[data-theme="dark"] .host-action-save,
+html[data-theme="dark"] .session-go-btn,
+html[data-theme="dark"] .approve-btn {
+  background: linear-gradient(135deg, #238653, #17643E) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #329866 !important;
+}
+html[data-theme="dark"] .host-action-save:hover,
+html[data-theme="dark"] .session-go-btn:hover,
+html[data-theme="dark"] .approve-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #2B9B61, #1C7549) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .danger-btn,
+html[data-theme="dark"] .admin-music-delete-btn,
+html[data-theme="dark"] .icon-btn.danger-outline {
+  background: #48252D !important;
+  color: #FFB2BA !important;
+  border: 1px solid #85404B !important;
+}
+html[data-theme="dark"] .danger-btn:hover:not(:disabled),
+html[data-theme="dark"] .admin-music-delete-btn:hover:not(:disabled),
+html[data-theme="dark"] .icon-btn.danger-outline:hover {
+  background: #60303A !important;
+  color: #FFFFFF !important;
+  border-color: #B65360 !important;
+}
+html[data-theme="dark"] .text-action-btn,
+html[data-theme="dark"] .inline-link-btn {
+  background: transparent !important;
+  color: #FF9FA9 !important;
+  border-color: #62404A !important;
+}
+html[data-theme="dark"] .text-action-btn:hover,
+html[data-theme="dark"] .inline-link-btn:hover {
+  background: #40232A !important;
+  color: #FFC0C6 !important;
+  border-color: #A94A57 !important;
+}
+html[data-theme="dark"] .topbar-cta:not(.secondary) {
+  background: linear-gradient(135deg, #3B424D, #2B3038) !important;
+  color: #F5F7FA !important;
+  border-color: #535D6B !important;
+}
+html[data-theme="dark"] .topbar-cta.secondary,
+html[data-theme="dark"] .attendance-guide-cta {
+  background: linear-gradient(135deg, #D13A48, #A92331) !important;
+  color: #FFFFFF !important;
+  border: 1px solid #E0525F !important;
+}
+html[data-theme="dark"] .topbar-cta.secondary:hover,
+html[data-theme="dark"] .attendance-guide-cta:hover {
+  background: linear-gradient(135deg, #E34A58, #BD2B3A) !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .hero-btn,
+html[data-theme="dark"] .entry-public-link,
+html[data-theme="dark"] .logout-btn,
+html[data-theme="dark"] .sidebar-login-btn {
+  background: rgba(255,255,255,.09) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,255,255,.22) !important;
+}
+html[data-theme="dark"] .hero-btn:hover,
+html[data-theme="dark"] .entry-public-link:hover,
+html[data-theme="dark"] .logout-btn:hover,
+html[data-theme="dark"] .sidebar-login-btn:hover {
+  background: rgba(255,255,255,.17) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(255,255,255,.38) !important;
+}
+html[data-theme="dark"] .theme-toggle {
+  background: #343B46 !important;
+  color: #FFD978 !important;
+  border: 1px solid #596474 !important;
+}
+html[data-theme="dark"] .theme-toggle:hover {
+  background: #414A57 !important;
+  color: #FFE7A3 !important;
+}
+html[data-theme="dark"] .mobile-tab-btn.active {
+  background: linear-gradient(135deg, #572A33, #40232A) !important;
+  color: #FFC0C6 !important;
+  border-color: #A94A57 !important;
+}
+html[data-theme="dark"] button:disabled {
+  opacity: .48;
+  filter: saturate(.65);
+  cursor: not-allowed;
+}
+html[data-theme="dark"] button:focus-visible {
+  outline: 2px solid #FF8792;
+  outline-offset: 3px;
+}
