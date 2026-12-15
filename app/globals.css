@@ -4,18 +4,18 @@
   --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-  --red: #df001b;
-  --red-deep: #b30016;
-  --red-soft: #fff1f3;
-  --obsidian: #0d0e13;
-  --obsidian-2: #171820;
-  --ink: #12151e;
-  --ink-soft: #475063;
-  --muted: #6c7588;
-  --line: #e4e7ee;
-  --line-soft: #eef1f6;
-  --bg: #f5f6f9;
-  --surface: #ffffff;
+  --red: #C62836;
+  --red-deep: #9F1F2D;
+  --red-soft: #FCEEEF;
+  --obsidian: #252A31;
+  --obsidian-2: #30343B;
+  --ink: #262B33;
+  --ink-soft: #4B5563;
+  --muted: #737D8C;
+  --line: #E3E6EB;
+  --line-soft: #EEF0F3;
+  --bg: #F5F6F8;
+  --surface: #FFFFFF;
   --green: #15803d;
   --green-bg: #dcfce7;
   --yellow: #a16207;
@@ -3218,4 +3218,82 @@ tbody tr:hover {
 @media (max-width: 360px) {
   .mobile-tabs { gap: 7px; }
   .mobile-tab-btn { min-height: 46px; padding: 8px 6px; gap: 5px; font-size: 11.5px; }
+}
+
+
+/* =========================================
+   REDBOX Premium UI Refresh — Red / White / Charcoal
+   Visual-only layer: preserve existing component behavior.
+   ========================================= */
+:root {
+  color-scheme: light;
+  --red-badge-bg: #FCE7EA;
+  --red-badge-fg: #A61F2D;
+  --green: #16804A;
+  --green-bg: #E7F5EC;
+  --yellow: #A66A12;
+  --yellow-bg: #FFF4D9;
+}
+html, body { background: var(--bg); }
+::selection { background: rgba(198, 40, 54, .16); color: var(--ink); }
+button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
+.primary-btn {
+  background: linear-gradient(135deg, #C62836 0%, #A9202E 100%);
+  box-shadow: 0 7px 18px rgba(159, 31, 45, .17);
+  border-radius: 11px;
+}
+.primary-btn:hover:not(:disabled) { box-shadow: 0 10px 22px rgba(159, 31, 45, .22); transform: translateY(-1px); }
+.sidebar {
+  background: linear-gradient(180deg, #252A31 0%, #30343B 100%);
+  border-right: 1px solid rgba(255,255,255,.07);
+}
+.side-active-bg {
+  background: linear-gradient(105deg, #C62836 0%, #A9202E 100%);
+  box-shadow: 0 7px 18px rgba(198,40,54,.22);
+}
+.main-content { background: transparent; }
+.panel, .stat-card, .content-card, .dashboard-card, .table-card {
+  border-color: var(--line);
+}
+.entry-showcase {
+  background: #252A31;
+}
+.entry-showcase-bg {
+  background:
+    radial-gradient(circle at 82% 14%, rgba(198, 40, 54, .22), transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(198, 40, 54, .12), transparent 42%),
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+.entry-preview-item.active { background: rgba(198,40,54,.15); border-color: rgba(230,110,121,.42); }
+.entry-hero h1 em { color: #F07882; }
+.entry-kicker { color: #F09AA1; }
+.entry-public-link:hover { border-color: rgba(255,255,255,.28); }
+.admin-music-card, .admin-music-advanced, .modal-card {
+  border-color: var(--line);
+  box-shadow: 0 8px 26px rgba(38,43,51,.045);
+}
+.music-enable-card {
+  background: linear-gradient(120deg, #FFFFFF 0%, #FCF5F5 100%);
+}
+.attendance-guide-panel {
+  border-color: rgba(198,40,54,.14);
+  background: linear-gradient(135deg, rgba(198,40,54,.045), rgba(255,255,255,.98) 62%);
+  box-shadow: 0 12px 30px rgba(38,43,51,.045);
+}
+.attendance-guide-icon, .attendance-guide-step > span {
+  color: #B42332;
+  background: rgba(198,40,54,.09);
+}
+.attendance-guide-cta { background: #C62836; }
+.attendance-guide-cta:hover { background: #A9202E; }
+.upload-dropzone:hover, .admin-music-dropzone:hover {
+  background: #FCF2F3;
+}
+@media (min-width: 761px) {
+  .sidebar { box-shadow: 8px 0 28px rgba(25,29,35,.055); }
+}
+@media (max-width: 760px) {
+  .main-content { padding-left: 14px; padding-right: 14px; }
 }
