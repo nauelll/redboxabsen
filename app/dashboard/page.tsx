@@ -777,7 +777,11 @@ export default function Dashboard() {
     if (!photoFallbackRef.current) {
       const { error: reqErr } = await supabase
         .from("host_photo_requests")
-        .update({ status: decision, reviewed_at: reviewedAt })
+        .update({
+          status: decision,
+          reviewed_at: reviewedAt,
+          ...(decision === "approved" ? { photo_data_url: "" } : {}),
+        })
         .eq("id", req.id);
 
       if (reqErr && !isMissingTableError(reqErr)) {
@@ -787,12 +791,36 @@ export default function Dashboard() {
       }
       if (reqErr && isMissingTableError(reqErr)) {
         photoFallbackRef.current = true;
+      } else if (decision === "approved") {
+        // Remove stored image data from all already-reviewed requests for this host.
+        // Keep pending submissions untouched so the admin can still review them.
+        const { error: cleanupErr } = await supabase
+          .from("host_photo_requests")
+          .update({ photo_data_url: "" })
+          .eq("host_name", req.host_name)
+          .neq("status", "pending");
+
+        if (cleanupErr) {
+          setReviewingId(null);
+          setHostNotice({
+            type: "err",
+            text: `Foto baru sudah diterapkan, tetapi salinan foto lama di riwayat belum berhasil dibersihkan: ${cleanupErr.message}`,
+          });
+          await Promise.all([loadHosts(), loadPhotoRequests()]);
+          return;
+        }
       }
     }
 
     if (photoFallbackRef.current) {
       const updatedReqs = photoRequests.map((r) =>
-        r.id === req.id ? { ...r, status: decision, reviewed_at: reviewedAt } : r
+        r.host_name === req.host_name && (r.id === req.id || r.status !== "pending")
+          ? {
+              ...r,
+              ...(r.id === req.id ? { status: decision, reviewed_at: reviewedAt } : {}),
+              ...(decision === "approved" ? { photo_data_url: "" } : {}),
+            }
+          : r
       );
       saveLocalPhotoRequests(updatedReqs);
       setPhotoRequests(updatedReqs);
