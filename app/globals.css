@@ -3682,3 +3682,78 @@ html[data-theme="dark"] ::selection {
   background: rgba(240,120,130,.32);
   color: #FFFFFF;
 }
+
+
+/* Targeted dark-mode corrections from live dashboard review */
+html[data-theme="dark"] .host-filter-btn {
+  background: #303640 !important;
+  color: #E8EDF3 !important;
+  border: 1px solid #4A5360 !important;
+  box-shadow: none;
+}
+html[data-theme="dark"] .host-filter-btn:hover {
+  background: #40232A !important;
+  color: #FFADB5 !important;
+  border-color: #A43A47 !important;
+}
+html[data-theme="dark"] .roster-note {
+  background: #292E36 !important;
+  color: #C7CED8 !important;
+  border: 1px solid #3D4550;
+}
+html[data-theme="dark"] .search-box {
+  background: #191D23 !important;
+  border-color: #454D59 !important;
+  color: #AEB7C4 !important;
+}
+html[data-theme="dark"] .search-box input {
+  background: transparent !important;
+  color: #F2F4F7 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .search-box input::placeholder {
+  color: #929BA8 !important;
+}
+html[data-theme="dark"] .month-filter,
+html[data-theme="dark"] .filters select {
+  background: #191D23 !important;
+  color: #E9EDF3 !important;
+  border-color: #454D59 !important;
+}
+html[data-theme="dark"] .filters select option {
+  background: #22262D;
+  color: #F2F4F7;
+}
+html[data-theme="dark"] .host-row {
+  border-bottom-color: #383E48;
+}
+html[data-theme="dark"] .host-info b,
+html[data-theme="dark"] .host-info h3 {
+  color: #F2F4F7;
+}
+html[data-theme="dark"] .host-info small {
+  color: #AEB7C4 !important;
+}
+html[data-theme="dark"] .text-action-btn,
+html[data-theme="dark"] .inline-link-btn {
+  color: #FF9AA4 !important;
+}
+html[data-theme="dark"] .text-action-btn:hover,
+html[data-theme="dark"] .inline-link-btn:hover {
+  background: #40232A !important;
+}
+html[data-theme="dark"] .filters {
+  color: #E9EDF3;
+}
+html[data-theme="dark"] .filters input,
+html[data-theme="dark"] .filters select,
+html[data-theme="dark"] .filters textarea {
+  color-scheme: dark;
+}
+html[data-theme="dark"] .roster-panel,
+html[data-theme="dark"] .history-panel {
+  background: #22262D;
+  color: #F2F4F7;
+  border-color: #383E48;
+}
