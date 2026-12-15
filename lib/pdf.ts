@@ -119,7 +119,7 @@ export async function exportAttendancePdf(
 
   autoTable(doc, {
     startY: 29,
-    margin: { left: 10, right: 10, top: 29, bottom: 22 },
+    margin: { left: 10, right: 10, top: 29, bottom: 31 },
     head,
     body,
     theme: "grid",
@@ -163,16 +163,41 @@ export async function exportAttendancePdf(
   });
 
   const finalY = (doc as any).lastAutoTable?.finalY ?? 245;
-  const summaryY = Math.min(finalY + 5, pageHeight - 30);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(hosts.length > 4 ? 6.5 : 7.5);
-  doc.setTextColor(75, 75, 80);
-  const summary = countsByHost.map(({ host, total, counts }) =>
-    `${host}: Full ${counts[0]} · 4 Jam ${counts[1]} · Libur ${counts[2]} · Sakit ${counts[3]} · Total ${total}`
-  );
-  const summaryLines = doc.splitTextToSize(summary.join("     |     "), pageWidth - 20);
-  doc.text(summaryLines, 10, summaryY);
+  const summaryY = Math.min(finalY + 3, pageHeight - 29);
+  const summaryHeight = 19;
+  // Rekap dibuat sebagai panel tersendiri agar angka total mudah dibaca,
+  // dengan ruang footer tetap aman pada satu halaman A4.
+  doc.setFillColor(245, 246, 248);
+  doc.setDrawColor(220, 223, 228);
+  doc.roundedRect(10, summaryY, pageWidth - 20, summaryHeight, 2, 2, "FD");
 
+  const summary = countsByHost.map(({ host, total, counts }) => ({
+    host, total, counts,
+  }));
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  doc.setTextColor(80, 85, 95);
+  doc.text("REKAP KEHADIRAN", 14, summaryY + 5.5);
+
+  const summaryText = summary.map(({ host, counts }) =>
+    `${host}   •   Full ${counts[0]}   |   4 Jam ${counts[1]}   |   Libur ${counts[2]}   |   Sakit ${counts[3]}`
+  );
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(summary.length > 1 ? 7 : 8.5);
+  doc.setTextColor(55, 60, 68);
+  doc.text(doc.splitTextToSize(summaryText.join("     /     "), pageWidth - 48), 14, summaryY + 12);
+
+  const totalAll = summary.reduce((sum, item) => sum + item.total, 0);
+  doc.setFillColor(198, 40, 54);
+  doc.roundedRect(pageWidth - 39, summaryY + 3, 25, 13, 1.8, 1.8, "F");
+  doc.setFont("helvetica", "bold");
+  doc.setTextColor(255, 255, 255);
+  doc.setFontSize(7);
+  doc.text("TOTAL", pageWidth - 26.5, summaryY + 7.5, { align: "center" });
+  doc.setFontSize(12);
+  doc.text(String(totalAll), pageWidth - 26.5, summaryY + 13.5, { align: "center" });
+
+  doc.setFont("helvetica", "normal");
   doc.setFontSize(7);
   doc.setTextColor(130, 130, 135);
   doc.text(`Dicetak: ${new Date().toLocaleDateString("id-ID")}  |  REDBOX INTERNAL`, 10, pageHeight - 5);
