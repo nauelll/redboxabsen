@@ -3519,3 +3519,42 @@ html[data-theme="dark"] .topbar-month-picker input::-webkit-datetime-edit-month-
 html[data-theme="dark"] .topbar-month-picker input::-webkit-datetime-edit-year-field {
   color: #F2F4F7;
 }
+
+
+/* Calendar contrast fix — dark mode */
+html[data-theme="dark"] .calendar-grid {
+  border-color: #414854;
+  background: #22262D;
+}
+html[data-theme="dark"] .calendar-weekday {
+  background: #303640 !important;
+  color: #E7EBF1 !important;
+  border-color: #414854 !important;
+}
+html[data-theme="dark"] .calendar-day {
+  background: #22262D !important;
+  color: #F1F3F6 !important;
+  border-color: #414854 !important;
+}
+html[data-theme="dark"] button.calendar-day:hover {
+  background: #343B46 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .calendar-day.today {
+  background: #48242D !important;
+  color: #FF9AA4 !important;
+}
+html[data-theme="dark"] .calendar-day.selected {
+  background: #8F2633 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .calendar-day.blank {
+  background: #1B1F25 !important;
+}
+html[data-theme="dark"] .calendar-month,
+html[data-theme="dark"] .calendar-month b,
+html[data-theme="dark"] .calendar-hint,
+html[data-theme="dark"] .calendar-legend,
+html[data-theme="dark"] .calendar-legend span {
+  color: #D6DBE3 !important;
+}
