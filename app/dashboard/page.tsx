@@ -42,6 +42,8 @@ import {
   RotateCcw,
   Search,
   ShieldCheck,
+  Sun,
+  Moon,
   Trash2,
   UserPlus,
   Users,
@@ -111,6 +113,17 @@ export default function Dashboard() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<NavTab>("overview");
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("redbox-theme");
+    if (saved === "dark" || saved === "light") setTheme(saved);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("redbox-theme", theme);
+  }, [theme]);
   const [hosts, setHosts] = useState<HostRecord[]>(
     DEFAULT_HOSTS.map((name, idx) => ({ id: `default-${idx}`, name, avatar_url: null }))
   );
@@ -942,7 +955,7 @@ export default function Dashboard() {
   };
 
   return (
-    <main className="dashboard-shell">
+    <main className="dashboard-shell" data-theme={theme}>
       <LaunchSplash subtitle="Memuat Ruang Operasional REDBOX" durationMs={620} />
 
       <aside className="sidebar">
@@ -1069,6 +1082,10 @@ export default function Dashboard() {
           </div>
 
           <div className="topbar-right">
+            <button type="button" className="theme-toggle" onClick={() => setTheme((current) => current === "light" ? "dark" : "light")} aria-label={theme === "light" ? "Aktifkan mode gelap" : "Aktifkan mode terang"} title={theme === "light" ? "Mode gelap" : "Mode terang"}>
+              {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
+              <span>{theme === "light" ? "Gelap" : "Terang"}</span>
+            </button>
             <label className="topbar-month-picker" aria-label="Pilih bulan laporan">
               <CalendarDays size={15} />
               <input
