@@ -905,7 +905,7 @@ export default function Dashboard() {
         columns.map(([, label]) => escapeCsv(label)).join(","),
         ...allRows.map((row) => columns.map(([key]) => escapeCsv(row[key])).join(",")),
       ].join("\r\n");
-      const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
+      const blob = new Blob(["\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
