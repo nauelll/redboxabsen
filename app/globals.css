@@ -3377,3 +3377,115 @@ button, input, select, textarea { -webkit-tap-highlight-color: transparent; }
   .hero-actions { margin-top: 18px; }
   .hero-btn { width: 100%; justify-content: center; }
 }
+
+
+/* Persistent REDBOX light / dark appearance */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 13px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+.theme-toggle:hover { transform: translateY(-1px); border-color: var(--red); }
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171A1F;
+  --surface: #22262D;
+  --ink: #F2F4F7;
+  --ink-soft: #C2C8D0;
+  --muted: #929BA8;
+  --line: #383E48;
+  --line-soft: #303640;
+  --red-soft: #3A2027;
+  --green-bg: #183629;
+  --yellow-bg: #3B301B;
+  --blue-bg: #1D2E46;
+  --red-badge-bg: #40232A;
+  --red-badge-fg: #FF9AA4;
+}
+html[data-theme="dark"], html[data-theme="dark"] body {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-theme="dark"] .dashboard-shell,
+html[data-theme="dark"] .main-content { background: var(--bg); color: var(--ink); }
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .content-card,
+html[data-theme="dark"] .dashboard-card,
+html[data-theme="dark"] .table-card,
+html[data-theme="dark"] .attendance-guide-panel,
+html[data-theme="dark"] .admin-music-card,
+html[data-theme="dark"] .admin-music-advanced,
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .music-enable-card {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 10px 28px rgba(0,0,0,.16);
+}
+html[data-theme="dark"] .attendance-guide-panel {
+  background: linear-gradient(135deg, #2B2228, #22262D 65%);
+}
+html[data-theme="dark"] .attendance-guide-copy,
+html[data-theme="dark"] .attendance-guide-step,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .topbar h1,
+html[data-theme="dark"] .breadcrumb-line,
+html[data-theme="dark"] .content-card h2,
+html[data-theme="dark"] .content-card h3 {
+  color: var(--ink);
+}
+html[data-theme="dark"] .muted,
+html[data-theme="dark"] small,
+html[data-theme="dark"] .stat-card p,
+html[data-theme="dark"] .attendance-guide-panel p {
+  color: var(--muted);
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .topbar-month-picker {
+  background: #191D23;
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-theme="dark"] table,
+html[data-theme="dark"] th,
+html[data-theme="dark"] td {
+  border-color: var(--line);
+}
+html[data-theme="dark"] th { background: #292E36; color: #E9EDF2; }
+html[data-theme="dark"] tr:nth-child(even) td { background: rgba(255,255,255,.018); }
+html[data-theme="dark"] .theme-toggle {
+  background: #303640;
+  color: #F8D77A;
+  border-color: #454D59;
+}
+html[data-theme="dark"] .side-caption,
+html[data-theme="dark"] .sidebar small { color: #AEB6C2; }
+html[data-theme="dark"] .music-enable-card {
+  background: linear-gradient(120deg, #29252B 0%, #252A31 100%);
+}
+html[data-theme="dark"] .upload-dropzone,
+html[data-theme="dark"] .admin-music-dropzone {
+  background: #1C2026;
+  border-color: #424A56;
+  color: var(--ink);
+}
+html[data-theme="dark"] .modal-backdrop { background: rgba(0,0,0,.72); }
+@media (max-width: 760px) {
+  .theme-toggle { min-height: 38px; padding: 0 10px; }
+  .theme-toggle span { display: none; }
+}
