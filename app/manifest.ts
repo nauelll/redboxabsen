@@ -10,8 +10,8 @@ export default function manifest(): MetadataRoute.Manifest {
     scope: "/",
     display: "standalone",
     orientation: "any",
-    background_color: "#111014",
-    theme_color: "#dc2626",
+    background_color: "#252A31",
+    theme_color: "#C62836",
     icons: [
       { src: "/redbox-app-icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" },
     ],
