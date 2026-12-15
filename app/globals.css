@@ -4338,3 +4338,51 @@ html[data-theme="dark"] .public-history-filters input { background:#171b21; colo
   .hero-signature-frame { min-width: 0; max-width: 100%; padding: 20px 22px; }
   .hero-signature-title { gap: 9px; font-size: clamp(29px, 8vw, 40px); }
 }
+
+
+/* Responsive admin utility actions in dashboard header */
+.topbar-admin-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.topbar-admin-actions .topbar-cta {
+  justify-content: center;
+}
+@media (max-width: 760px) {
+  .topbar-right {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 9px;
+  }
+  .topbar-admin-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+  .topbar-admin-actions .topbar-cta {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 7px 5px;
+    gap: 5px;
+    white-space: normal;
+    flex-direction: column;
+    text-align: center;
+    line-height: 1.15;
+    font-size: 10.5px;
+    border-radius: 11px;
+  }
+  .topbar-admin-actions .topbar-cta svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+  }
+}
+@media (max-width: 360px) {
+  .topbar-admin-actions { gap: 5px; }
+  .topbar-admin-actions .topbar-cta { font-size: 9.5px; padding-inline: 3px; }
+}
