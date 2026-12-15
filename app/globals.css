@@ -4143,3 +4143,56 @@ html[data-theme="dark"] a:not(.side-nav-btn):not(.entry-public-link) {
 html[data-theme="dark"] a:not(.side-nav-btn):not(.entry-public-link):hover {
   color: #FFC0C6;
 }
+
+
+/* REDBOX moving marketplace wordmark */
+.hero-marquee {
+  width: min(100%, 680px);
+  overflow: hidden;
+  position: relative;
+  padding: 3px 0 7px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 4%, #000 96%, transparent 100%);
+}
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: 46px;
+  white-space: nowrap;
+  animation: redbox-marketplace-marquee 19s linear infinite;
+  will-change: transform;
+}
+.hero-marquee-track span {
+  display: inline-block;
+  color: #FFFFFF;
+  font-size: clamp(25px, 3vw, 39px);
+  line-height: 1.18;
+  letter-spacing: -.045em;
+  font-weight: 850;
+}
+.hero-marquee-track i {
+  color: #FF6977;
+  font-style: normal;
+}
+.hero-marquee:hover .hero-marquee-track {
+  animation-play-state: paused;
+}
+.hero-marquee-sub {
+  margin: 5px 0 0;
+  color: rgba(255,255,255,.78);
+  font-size: 13px;
+  letter-spacing: .015em;
+}
+@keyframes redbox-marketplace-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 23px)); }
+}
+@media (max-width: 760px) {
+  .hero-marquee-track { gap: 30px; animation-duration: 16s; }
+  .hero-marquee-track span { font-size: clamp(23px, 7vw, 31px); }
+  .hero-marquee-sub { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track { animation: none; }
+}
