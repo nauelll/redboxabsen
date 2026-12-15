@@ -151,6 +151,12 @@ export default function Dashboard() {
   const [exportTarget, setExportTarget] = useState<Host>(DEFAULT_HOSTS[0]);
   const [exportStart, setExportStart] = useState(() => `${getLocalMonthStr()}-01`);
   const [exportEnd, setExportEnd] = useState(() => getLocalDateStr());
+  const [deleteAttendanceModal, setDeleteAttendanceModal] = useState(false);
+  const [deleteAttendanceStart, setDeleteAttendanceStart] = useState(() => `${getLocalMonthStr()}-01`);
+  const [deleteAttendanceEnd, setDeleteAttendanceEnd] = useState(() => getLocalDateStr());
+  const [deleteAttendanceCount, setDeleteAttendanceCount] = useState<number | null>(null);
+  const [checkingDeleteAttendance, setCheckingDeleteAttendance] = useState(false);
+  const [deletingAttendance, setDeletingAttendance] = useState(false);
   const [message, setMessage] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [logoFailed, setLogoFailed] = useState(false);
@@ -872,6 +878,57 @@ export default function Dashboard() {
     await Promise.all([loadHosts(), loadPhotoRequests()]);
   }
 
+  async function previewAttendanceDeletion() {
+    if (!isAdmin || !deleteAttendanceStart || !deleteAttendanceEnd || deleteAttendanceStart > deleteAttendanceEnd) return;
+    setCheckingDeleteAttendance(true);
+    setDeleteAttendanceCount(null);
+    setMessage("");
+    const { count, error } = await supabase
+      .from("attendance")
+      .select("id", { count: "exact", head: true })
+      .gte("attendance_date", deleteAttendanceStart)
+      .lte("attendance_date", deleteAttendanceEnd);
+    setCheckingDeleteAttendance(false);
+    if (error) {
+      setMessage(`Gagal memeriksa data: ${error.message}`);
+      return;
+    }
+    setDeleteAttendanceCount(count ?? 0);
+  }
+
+  async function handleDeleteAttendanceRange() {
+    if (
+      !isAdmin ||
+      deletingAttendance ||
+      deleteAttendanceCount === null ||
+      deleteAttendanceCount <= 0 ||
+      !deleteAttendanceStart ||
+      !deleteAttendanceEnd ||
+      deleteAttendanceStart > deleteAttendanceEnd
+    ) return;
+
+    setDeletingAttendance(true);
+    setMessage("");
+    const { data, error } = await supabase
+      .from("attendance")
+      .delete()
+      .gte("attendance_date", deleteAttendanceStart)
+      .lte("attendance_date", deleteAttendanceEnd)
+      .select("id");
+    setDeletingAttendance(false);
+
+    if (error) {
+      setMessage(`Penghapusan gagal: ${error.message}`);
+      return;
+    }
+
+    const deletedCount = data?.length ?? 0;
+    setDeleteAttendanceModal(false);
+    setDeleteAttendanceCount(null);
+    setMessage(`${deletedCount} data absensi tanggal ${deleteAttendanceStart} sampai ${deleteAttendanceEnd} berhasil dihapus.`);
+    await load(true);
+  }
+
   async function handleBackupAllAttendance() {
     if (!isAdmin || exportingTarget !== null) return;
     setExportingTarget("Backup");
@@ -1157,6 +1214,21 @@ export default function Dashboard() {
               >
                 {exportingTarget === "Backup" ? <Loader2 size={15} className="spin-icon" /> : <FileSpreadsheet size={15} />}
                 <span>Backup Excel</span>
+              </button>
+              <button
+                type="button"
+                className="topbar-cta secondary"
+                onClick={() => {
+                  setDeleteAttendanceStart(`${month}-01`);
+                  setDeleteAttendanceEnd(getLocalDateStr());
+                  setDeleteAttendanceCount(null);
+                  setDeleteAttendanceModal(true);
+                }}
+                disabled={exportingTarget !== null || deletingAttendance}
+                title="Hapus riwayat absensi pada rentang tanggal yang sudah dibayar"
+              >
+                <Trash2 size={15} />
+                <span>Hapus Data Dibayar</span>
               </button>
               <button
                 type="button"
@@ -2232,6 +2304,125 @@ export default function Dashboard() {
           </strong>
         </footer>
       </section>
+
+      {/* Admin-only attendance deletion modal */}
+      <AnimatePresence>
+        {deleteAttendanceModal && isAdmin && (
+          <motion.div
+            className="modal-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => !deletingAttendance && setDeleteAttendanceModal(false)}
+          >
+            <motion.div
+              className="modal-card"
+              initial={{ y: 18, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              exit={{ y: 18, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="delete-attendance-title"
+            >
+              <div className="modal-title-row">
+                <div>
+                  <span className="eyebrow">KHUSUS ADMIN</span>
+                  <h2 id="delete-attendance-title">Hapus Data Absensi</h2>
+                </div>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => setDeleteAttendanceModal(false)}
+                  disabled={deletingAttendance}
+                  aria-label="Tutup"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="entry-form">
+                <p className="form-hint">
+                  Gunakan hanya untuk periode gaji yang sudah dibayar. Data yang dihapus tidak dapat dikembalikan dari aplikasi.
+                </p>
+                <label>Dari tanggal
+                  <input
+                    type="date"
+                    value={deleteAttendanceStart}
+                    max={deleteAttendanceEnd}
+                    onChange={(e) => {
+                      setDeleteAttendanceStart(e.target.value);
+                      setDeleteAttendanceCount(null);
+                    }}
+                  />
+                </label>
+                <label>Sampai tanggal
+                  <input
+                    type="date"
+                    value={deleteAttendanceEnd}
+                    min={deleteAttendanceStart}
+                    onChange={(e) => {
+                      setDeleteAttendanceEnd(e.target.value);
+                      setDeleteAttendanceCount(null);
+                    }}
+                  />
+                </label>
+                <div className="modal-actions">
+                  <button
+                    type="button"
+                    className="secondary-btn"
+                    onClick={() => setDeleteAttendanceModal(false)}
+                    disabled={deletingAttendance || checkingDeleteAttendance}
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    className="primary-btn"
+                    onClick={previewAttendanceDeletion}
+                    disabled={checkingDeleteAttendance || deletingAttendance || !deleteAttendanceStart || !deleteAttendanceEnd || deleteAttendanceStart > deleteAttendanceEnd}
+                  >
+                    {checkingDeleteAttendance ? <Loader2 size={16} className="spin-icon" /> : <Search size={16} />}
+                    <span>Periksa Data</span>
+                  </button>
+                </div>
+                {deleteAttendanceCount !== null && (
+                  <div className="host-delete-confirm">
+                    {deleteAttendanceCount > 0 ? (
+                      <>
+                        <strong>Peringatan: {deleteAttendanceCount} data akan dihapus permanen.</strong>
+                        <p>
+                          Periode {deleteAttendanceStart} sampai {deleteAttendanceEnd}. Pastikan gaji untuk seluruh periode ini sudah dibayar. Tindakan ini tidak bisa dibatalkan.
+                        </p>
+                        <div className="modal-actions">
+                          <button
+                            type="button"
+                            className="secondary-btn"
+                            onClick={() => setDeleteAttendanceCount(null)}
+                            disabled={deletingAttendance}
+                          >
+                            Batal
+                          </button>
+                          <button
+                            type="button"
+                            className="danger-btn"
+                            onClick={handleDeleteAttendanceRange}
+                            disabled={deletingAttendance}
+                          >
+                            {deletingAttendance ? <Loader2 size={15} className="spin-icon" /> : <Trash2 size={15} />}
+                            <span>Ya, Hapus {deleteAttendanceCount} Data</span>
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <p>Tidak ada data absensi pada rentang tanggal tersebut.</p>
+                    )}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Public Profile Photo Request Modal */}
       <AnimatePresence>
