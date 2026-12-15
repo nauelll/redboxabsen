@@ -1383,7 +1383,7 @@ export default function Dashboard() {
                     )}
                     <span>Unduh Laporan {monthLabel}</span>
                   </button>
-                </div>
+                </div>}
               </section>
 
               <section className="stat-grid">
