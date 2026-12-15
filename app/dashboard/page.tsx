@@ -1444,7 +1444,7 @@ export default function Dashboard() {
                     <div><b>Lihat detail langsung</b><small>Tabel menampilkan tanggal, nama host, status kehadiran, dan catatan. Gunakan filter status bila diperlukan.</small></div>
                   </div>
                 </div>
-                <button type="button" className="attendance-guide-cta" onClick={() => setActiveTab("history")}>
+                <button type="button" className="attendance-guide-cta" onClick={() => setActiveTab("hosts")}>
                   Lihat Data Absensi Sekarang <ArrowRight size={16} />
                 </button>
               </section>
