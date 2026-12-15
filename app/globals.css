@@ -3489,3 +3489,33 @@ html[data-theme="dark"] .modal-backdrop { background: rgba(0,0,0,.72); }
   .theme-toggle { min-height: 38px; padding: 0 10px; }
   .theme-toggle span { display: none; }
 }
+
+
+/* Improve native month/calendar controls in dark mode */
+html[data-theme="dark"] .topbar-month-picker {
+  background: #191D23;
+  color: #E9EDF3;
+  border-color: #454D59;
+}
+html[data-theme="dark"] .topbar-month-picker input,
+html[data-theme="dark"] input[type="month"],
+html[data-theme="dark"] input[type="date"] {
+  color-scheme: dark;
+  color: #F2F4F7;
+  background-color: transparent;
+}
+html[data-theme="dark"] .topbar-month-picker input::-webkit-calendar-picker-indicator,
+html[data-theme="dark"] input[type="month"]::-webkit-calendar-picker-indicator,
+html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1.8);
+  opacity: .92;
+  cursor: pointer;
+}
+html[data-theme="dark"] .topbar-month-picker input::-webkit-datetime-edit,
+html[data-theme="dark"] input[type="month"]::-webkit-datetime-edit {
+  color: #F2F4F7;
+}
+html[data-theme="dark"] .topbar-month-picker input::-webkit-datetime-edit-month-field,
+html[data-theme="dark"] .topbar-month-picker input::-webkit-datetime-edit-year-field {
+  color: #F2F4F7;
+}
