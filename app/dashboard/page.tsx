@@ -1426,26 +1426,26 @@ export default function Dashboard() {
                   <span className="attendance-guide-icon"><BookOpen size={19} /></span>
                   <div>
                     <p className="panel-kicker">PANDUAN CEPAT</p>
-                    <h3>Cara Melihat Data Absensi Tanpa Download PDF</h3>
-                    <p>Buka rekap langsung di aplikasi. Data bisa dicari dan difilter kapan saja, tanpa perlu mengunduh atau membuka file PDF.</p>
+                    <h3>Cara Melihat Profil dan Riwayat Absensi Host</h3>
+                    <p>Lihat foto dan nama setiap host, lalu buka riwayat masing-masing tanpa perlu mencari atau memfilter nama host secara manual.</p>
                   </div>
                 </div>
                 <div className="attendance-guide-steps">
                   <div className="attendance-guide-step">
                     <span>01</span>
-                    <div><b>Buka Riwayat Absensi</b><small>Pilih menu “Riwayat Absensi” di navigasi samping atau tab menu pada HP.</small></div>
+                    <div><b>Buka menu Data Host</b><small>Klik tombol di bawah atau pilih “Data Host” pada navigasi samping. Di HP, buka menu navigasi terlebih dahulu.</small></div>
                   </div>
                   <div className="attendance-guide-step">
                     <span>02</span>
-                    <div><b>Pilih bulan dan host</b><small>Atur bulan, pilih nama host, atau gunakan kolom pencarian untuk menemukan catatan tertentu.</small></div>
+                    <div><b>Pilih profil host</b><small>Cari kartu host berdasarkan foto dan nama, kemudian tekan tombol “Cek Riwayat” pada host yang ingin dilihat.</small></div>
                   </div>
                   <div className="attendance-guide-step">
                     <span>03</span>
-                    <div><b>Lihat detail langsung</b><small>Tabel menampilkan tanggal, nama host, status kehadiran, dan catatan. Gunakan filter status bila diperlukan.</small></div>
+                    <div><b>Atur periode dan lihat rekap</b><small>Tentukan tanggal mulai dan tanggal akhir. Sistem menampilkan jumlah Hadir Full, Hadir 4 Jam, Sakit, Libur/Izin, total catatan, serta daftar absensi harian host tersebut.</small></div>
                   </div>
                 </div>
                 <button type="button" className="attendance-guide-cta" onClick={() => setActiveTab("hosts")}>
-                  Lihat Data Absensi Sekarang <ArrowRight size={16} />
+                  Buka Data Host <ArrowRight size={16} />
                 </button>
               </section>
 
