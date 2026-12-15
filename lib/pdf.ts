@@ -100,7 +100,7 @@ export async function exportAttendancePdf(
     current.setDate(start.getDate() + i);
     const date = `${current.getFullYear()}-${String(current.getMonth() + 1).padStart(2, "0")}-${String(current.getDate()).padStart(2, "0")}`;
     return [
-      formatDate(date),
+      new Date(`${date}T00:00:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "numeric" }),
       ...hosts.map((host) => {
         const found = filtered.find(
           (r) => r.host === host && r.attendance_date === date
@@ -113,7 +113,7 @@ export async function exportAttendancePdf(
   });
 
   const tableWidth = pageWidth - 20;
-  const dateWidth = 25;
+  const dateWidth = 29;
   const hostWidth = (tableWidth - dateWidth) / Math.max(hosts.length, 1);
   const fontSize = hosts.length > 5 ? 7 : hosts.length > 3 ? 8 : hosts.length > 1 ? 10 : 11;
 
@@ -124,13 +124,12 @@ export async function exportAttendancePdf(
     body,
     theme: "grid",
     tableWidth,
-    pageBreak: "avoid",
     rowPageBreak: "avoid",
     styles: {
       font: "helvetica",
-      fontSize,
-      cellPadding: { top: 1.35, right: 1.5, bottom: 1.35, left: 1.5 },
-      minCellHeight: 6.2,
+      fontSize: Math.min(fontSize, 9),
+      cellPadding: { top: 0.7, right: 1, bottom: 0.7, left: 1 },
+      minCellHeight: 5.1,
       overflow: "ellipsize",
       valign: "middle",
       textColor: [45, 45, 50],
@@ -143,7 +142,7 @@ export async function exportAttendancePdf(
       fontStyle: "bold",
       fontSize: Math.max(8, fontSize),
       halign: "center",
-      cellPadding: 1.8,
+      cellPadding: 1.2,
     },
     columnStyles: {
       0: { cellWidth: dateWidth, halign: "center", fontStyle: "bold" },
@@ -163,7 +162,7 @@ export async function exportAttendancePdf(
   });
 
   const finalY = (doc as any).lastAutoTable?.finalY ?? 245;
-  const summaryY = Math.min(finalY + 3, pageHeight - 29);
+  const summaryY = finalY + 3;
   const summaryHeight = 19;
   // Rekap dibuat sebagai panel tersendiri agar angka total mudah dibaca,
   // dengan ruang footer tetap aman pada satu halaman A4.
