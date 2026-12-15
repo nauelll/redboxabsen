@@ -685,12 +685,32 @@ export default function Dashboard() {
         setHosts(updated);
       }
 
+      let cleanupMessage = "";
+      if (!photoFallbackRef.current) {
+        const { error: cleanupErr } = await supabase
+          .from("host_photo_requests")
+          .update({ photo_data_url: "" })
+          .eq("host_name", photoModalHost.name)
+          .neq("status", "pending");
+        if (cleanupErr && !isMissingTableError(cleanupErr)) {
+          cleanupMessage = " Foto lama pada riwayat pengajuan belum berhasil dibersihkan.";
+        }
+      } else {
+        const updatedReqs = getLocalPhotoRequests().map((r) =>
+          r.host_name === photoModalHost.name && r.status !== "pending"
+            ? { ...r, photo_data_url: "" }
+            : r
+        );
+        saveLocalPhotoRequests(updatedReqs);
+        setPhotoRequests(updatedReqs);
+      }
+
       await loadHosts();
       setPhotoBusy(false);
       setPhotoModalHost(null);
       setHostNotice({
-        type: "ok",
-        text: `Foto profil ${photoModalHost.name} berhasil diperbarui.`,
+        type: cleanupMessage ? "err" : "ok",
+        text: `Foto profil ${photoModalHost.name} berhasil diperbarui.${cleanupMessage}`,
       });
       return;
     }
