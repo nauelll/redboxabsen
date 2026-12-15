@@ -3900,3 +3900,40 @@ html[data-theme="dark"] button:focus-visible {
   outline: 2px solid #FF8792;
   outline-offset: 3px;
 }
+
+
+/* Dark-mode PDF download actions and selected table row contrast */
+html[data-theme="dark"] .pdf-actions button,
+html[data-theme="dark"] .pdf-inline-btn {
+  background: #303640 !important;
+  color: #F1F4F7 !important;
+  border: 1px solid #4D5866 !important;
+  box-shadow: 0 3px 10px rgba(0,0,0,.16);
+}
+html[data-theme="dark"] .pdf-actions button:hover:not(:disabled),
+html[data-theme="dark"] .pdf-inline-btn:hover:not(:disabled) {
+  background: #414A57 !important;
+  color: #FFFFFF !important;
+  border-color: #7B8797 !important;
+}
+html[data-theme="dark"] .pdf-actions .pdf-primary,
+html[data-theme="dark"] .pdf-actions .pdf-primary:hover:not(:disabled) {
+  background: linear-gradient(135deg,#D94150,#A92331) !important;
+  color: #FFFFFF !important;
+  border-color: #E45A67 !important;
+}
+html[data-theme="dark"] tr.selected td,
+html[data-theme="dark"] tr.is-selected td,
+html[data-theme="dark"] td.selected {
+  background: #34303A !important;
+  color: #F4F5F7 !important;
+}
+html[data-theme="dark"] tr:hover td {
+  background: #2D333D !important;
+  color: #F4F5F7 !important;
+}
+html[data-theme="dark"] .pdf-actions button:focus-visible,
+html[data-theme="dark"] .pdf-inline-btn:focus-visible {
+  outline: 2px solid #FF8792;
+  outline-offset: 3px;
+}
