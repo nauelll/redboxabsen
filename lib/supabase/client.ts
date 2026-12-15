@@ -362,6 +362,9 @@ export function createClient() {
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !anonKey) {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("Konfigurasi Supabase belum lengkap. Login dinonaktifkan demi keamanan.");
+    }
     return createMockClient();
   }
 
