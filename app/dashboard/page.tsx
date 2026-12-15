@@ -1352,17 +1352,16 @@ export default function Dashboard() {
                 <div className="hero-grid-pattern" />
                 <div className="hero-glow" />
                 <div className="hero-copy">
-                  <p className="hero-kicker">Redbox OFficial /  LIVE HOST · {monthLabel}</p>
-                  <div className="hero-marquee" aria-label="REDBOX Live Market Place">
-                    <div className="hero-marquee-track">
-                      <span>REDBOX <i>Live Market Place</i></span>
-                      <span aria-hidden="true">REDBOX <i>Live Market Place</i></span>
-                    </div>
+                  <div className="hero-signature-frame">
+                    <span className="hero-frame-corner hero-frame-corner-tl" />
+                    <span className="hero-frame-corner hero-frame-corner-tr" />
+                    <span className="hero-frame-corner hero-frame-corner-bl" />
+                    <span className="hero-frame-corner hero-frame-corner-br" />
+                    <h2 className="hero-signature-title">
+                      <span>REDBOX</span>
+                      <em>OFFICIAL</em>
+                    </h2>
                   </div>
-                  <p className="hero-marquee-sub">Pantau aktivitas host secara real-time.</p>
-                  <p className="hero-sub">
-                    Ringkasan operasional host live Redbox.
-                  </p>
                 </div>
                 {isAdmin && <div className="hero-actions">
                   <button
