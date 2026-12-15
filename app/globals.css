@@ -3558,3 +3558,127 @@ html[data-theme="dark"] .calendar-legend,
 html[data-theme="dark"] .calendar-legend span {
   color: #D6DBE3 !important;
 }
+
+
+/* REDBOX dark-mode finishing pass: controls, buttons, surfaces and text */
+html[data-theme="dark"] .topbar-cta {
+  min-height: 42px;
+  padding: 0 17px;
+  border: 1px solid #454D59;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #3A414C, #2D333D);
+  color: #F7F8FA;
+  box-shadow: 0 5px 14px rgba(0,0,0,.2);
+  font-weight: 700;
+}
+html[data-theme="dark"] .topbar-cta:hover {
+  background: linear-gradient(135deg, #4A5360, #343B46);
+  border-color: #697484;
+  transform: translateY(-1px);
+}
+html[data-theme="dark"] .topbar-cta.secondary {
+  background: linear-gradient(135deg, #C62836, #9F1F2D);
+  border-color: #D34A56;
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(198,40,54,.22);
+}
+html[data-theme="dark"] .topbar-cta.secondary:hover {
+  background: linear-gradient(135deg, #D63846, #B32634);
+}
+html[data-theme="dark"] button:not(.side-nav-btn):not(.mobile-tab-btn):not(.calendar-day):not(.topbar-cta):not(.theme-toggle):not(.hero-btn):not(.attendance-guide-cta):not(.primary-btn):not(.danger-btn):not(.icon-btn) {
+  color: inherit;
+}
+html[data-theme="dark"] .topbar-month-picker,
+html[data-theme="dark"] .topbar-month-picker input {
+  color: #F1F3F6;
+}
+html[data-theme="dark"] .panel-icon {
+  background: #40232A;
+  color: #FF9AA4;
+}
+html[data-theme="dark"] .calendar-legend,
+html[data-theme="dark"] .calendar-hint { color: #C2C8D0 !important; }
+html[data-theme="dark"] .calendar-day.blank { color: #697382 !important; }
+html[data-theme="dark"] .side-nav-btn { color: #C5CBD4; }
+html[data-theme="dark"] .side-nav-btn:hover:not(.active) {
+  background: rgba(255,255,255,.06);
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .mobile-tabs {
+  background: transparent;
+}
+html[data-theme="dark"] .mobile-tab-btn {
+  background: #22262D;
+  border-color: #3B424D;
+  color: #C9D0D9;
+}
+html[data-theme="dark"] .mobile-tab-btn.active {
+  background: #40232A;
+  border-color: #8F303B;
+  color: #FFADB5;
+}
+html[data-theme="dark"] .primary-btn,
+html[data-theme="dark"] .attendance-guide-cta {
+  color: #FFFFFF;
+}
+html[data-theme="dark"] .secondary-btn,
+html[data-theme="dark"] .filter-btn,
+html[data-theme="dark"] .icon-btn {
+  background: #303640;
+  color: #E9EDF2;
+  border-color: #454D59;
+}
+html[data-theme="dark"] .secondary-btn:hover,
+html[data-theme="dark"] .filter-btn:hover,
+html[data-theme="dark"] .icon-btn:hover {
+  background: #3B434F;
+}
+html[data-theme="dark"] .danger-btn {
+  color: #FFADB5;
+  background: #40232A;
+  border-color: #74313C;
+}
+html[data-theme="dark"] .modal-card,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .dropdown-menu,
+html[data-theme="dark"] .popover,
+html[data-theme="dark"] .admin-music-advanced,
+html[data-theme="dark"] .admin-music-card {
+  color: #F1F3F6;
+}
+html[data-theme="dark"] .modal-card label,
+html[data-theme="dark"] .modal-card p,
+html[data-theme="dark"] .admin-music-card label,
+html[data-theme="dark"] .admin-music-card p {
+  color: #C2C8D0;
+}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: #818B99;
+  opacity: 1;
+}
+html[data-theme="dark"] input:focus,
+html[data-theme="dark"] select:focus,
+html[data-theme="dark"] textarea:focus {
+  border-color: #C94A57;
+  box-shadow: 0 0 0 3px rgba(198,40,54,.17);
+  outline: none;
+}
+html[data-theme="dark"] .attendance-guide-step > span {
+  color: #FFADB5;
+  background: #40232A;
+}
+html[data-theme="dark"] .attendance-guide-cta {
+  background: linear-gradient(135deg, #C62836, #A9202E);
+}
+html[data-theme="dark"] .attendance-guide-cta:hover {
+  background: linear-gradient(135deg, #D63846, #B32634);
+}
+html[data-theme="dark"] hr,
+html[data-theme="dark"] .divider {
+  border-color: #383E48;
+}
+html[data-theme="dark"] ::selection {
+  background: rgba(240,120,130,.32);
+  color: #FFFFFF;
+}
