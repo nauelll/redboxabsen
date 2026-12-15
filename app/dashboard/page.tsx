@@ -939,7 +939,7 @@ export default function Dashboard() {
       while (true) {
         const { data, error } = await supabase
           .from("attendance")
-          .select("id,attendance_date,host,status,note,created_at,updated_at")
+          .select("id,attendance_date,host,status,note,created_at")
           .order("attendance_date", { ascending: true })
           .order("host", { ascending: true })
           .range(from, from + pageSize - 1);
@@ -952,7 +952,6 @@ export default function Dashboard() {
       const columns = [
         ["id", "ID"], ["attendance_date", "Tanggal"], ["host", "Host"],
         ["status", "Status"], ["note", "Catatan"], ["created_at", "Dibuat"],
-        ["updated_at", "Diperbarui"],
       ] as const;
       const escapeCsv = (value: unknown) => {
         const valueText = value === null || value === undefined ? "" : String(value);
