@@ -185,6 +185,12 @@ export default function Dashboard() {
   const [photoBusy, setPhotoBusy] = useState(false);
   const [photoError, setPhotoError] = useState("");
   const [reviewingId, setReviewingId] = useState<string | null>(null);
+  const [publicHistoryHost, setPublicHistoryHost] = useState<HostRecord | null>(null);
+  const [publicHistoryStart, setPublicHistoryStart] = useState(() => `${getLocalMonthStr()}-01`);
+  const [publicHistoryEnd, setPublicHistoryEnd] = useState(() => getLocalDateStr());
+  const [publicHistoryRows, setPublicHistoryRows] = useState<Attendance[]>([]);
+  const [publicHistoryLoading, setPublicHistoryLoading] = useState(false);
+  const [publicHistoryError, setPublicHistoryError] = useState("");
 
   useEffect(() => {
     setTodayIso(getLocalDateStr());
@@ -469,6 +475,49 @@ export default function Dashboard() {
       setNote("");
       if (date.slice(0, 7) === month) await load(true);
     }
+  }
+
+  async function openPublicHostHistory(target: HostRecord) {
+    setPublicHistoryHost(target);
+    setPublicHistoryStart(`${getLocalMonthStr()}-01`);
+    setPublicHistoryEnd(getLocalDateStr());
+    setPublicHistoryRows([]);
+    setPublicHistoryError("");
+    setPublicHistoryLoading(true);
+    const { data, error } = await supabase
+      .from("attendance")
+      .select("id,attendance_date,host,status,created_at")
+      .eq("host", target.name)
+      .gte("attendance_date", `${getLocalMonthStr()}-01`)
+      .lte("attendance_date", getLocalDateStr())
+      .order("attendance_date", { ascending: false })
+      .range(0, 999);
+    if (error) {
+      setPublicHistoryError("Riwayat belum dapat dimuat. Periksa izin baca data publik di Supabase.");
+    } else {
+      setPublicHistoryRows((data || []) as Attendance[]);
+    }
+    setPublicHistoryLoading(false);
+  }
+
+  async function refreshPublicHostHistory() {
+    if (!publicHistoryHost || !publicHistoryStart || !publicHistoryEnd || publicHistoryStart > publicHistoryEnd) return;
+    setPublicHistoryLoading(true);
+    setPublicHistoryError("");
+    const { data, error } = await supabase
+      .from("attendance")
+      .select("id,attendance_date,host,status,created_at")
+      .eq("host", publicHistoryHost.name)
+      .gte("attendance_date", publicHistoryStart)
+      .lte("attendance_date", publicHistoryEnd)
+      .order("attendance_date", { ascending: false })
+      .range(0, 999);
+    if (error) {
+      setPublicHistoryError("Riwayat belum dapat dimuat. Periksa izin baca data publik di Supabase.");
+    } else {
+      setPublicHistoryRows((data || []) as Attendance[]);
+    }
+    setPublicHistoryLoading(false);
   }
 
   async function handleAddHost(e: React.FormEvent) {
@@ -1782,6 +1831,102 @@ export default function Dashboard() {
                   </motion.p>
                 )}
               </AnimatePresence>
+
+              <section className="public-host-section">
+                <div className="public-host-heading">
+                  <div>
+                    <p className="panel-kicker">KENALI TIM REDBOX</p>
+                    <h2>Profil & Riwayat Host</h2>
+                    <p>Pilih host untuk melihat ringkasan dan riwayat kehadirannya.</p>
+                  </div>
+                  <span className="public-host-count">{hosts.length} Host</span>
+                </div>
+
+                <div className="public-host-grid">
+                  {hosts.map((person) => (
+                    <article className={`public-host-card ${publicHistoryHost?.id === person.id ? "selected" : ""}`} key={person.id}>
+                      <div className="public-host-photo">
+                        <HostAvatar name={person.name} avatarUrl={person.avatar_url} size="lg" />
+                      </div>
+                      <div className="public-host-card-copy">
+                        <span className="public-host-role">REDBOX LIVE HOST</span>
+                        <h3>{person.name}</h3>
+                        <p>Profil host dan catatan kehadiran</p>
+                        <button type="button" className="public-host-history-btn" onClick={() => openPublicHostHistory(person)}>
+                          <BookOpen size={15} /> Cek Riwayat <ArrowRight size={15} />
+                        </button>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              {publicHistoryHost && (
+                <section className="panel public-history-panel">
+                  <div className="public-history-header">
+                    <div className="public-history-identity">
+                      <HostAvatar name={publicHistoryHost.name} avatarUrl={publicHistoryHost.avatar_url} size="lg" />
+                      <div>
+                        <p className="panel-kicker">RIWAYAT KEHADIRAN</p>
+                        <h3>{publicHistoryHost.name}</h3>
+                        <span>Rekap absensi berdasarkan periode yang dipilih</span>
+                      </div>
+                    </div>
+                    <button type="button" className="icon-btn" onClick={() => setPublicHistoryHost(null)}>Tutup</button>
+                  </div>
+
+                  <div className="public-history-filters">
+                    <label>Dari tanggal
+                      <input type="date" value={publicHistoryStart} max={publicHistoryEnd} onChange={(e) => setPublicHistoryStart(e.target.value)} />
+                    </label>
+                    <label>Sampai tanggal
+                      <input type="date" value={publicHistoryEnd} min={publicHistoryStart} max={getLocalDateStr()} onChange={(e) => setPublicHistoryEnd(e.target.value)} />
+                    </label>
+                    <button type="button" className="primary-btn" onClick={refreshPublicHostHistory} disabled={publicHistoryLoading || !publicHistoryStart || !publicHistoryEnd || publicHistoryStart > publicHistoryEnd}>
+                      {publicHistoryLoading ? <Loader2 size={15} className="spin-icon" /> : <Search size={15} />}
+                      Tampilkan Riwayat
+                    </button>
+                  </div>
+
+                  {publicHistoryError && <p className="entry-error">{publicHistoryError}</p>}
+                  <div className="public-history-stats">
+                    {([
+                      ["full", "Hadir Full", "green"],
+                      ["four_hours", "Hadir 4 Jam", "yellow"],
+                      ["sick", "Sakit", "red"],
+                      ["holiday", "Libur / Izin", "blue"],
+                    ] as const).map(([key, label, tone]) => (
+                      <div className={`public-history-stat ${tone}`} key={key}>
+                        <strong>{publicHistoryLoading ? "—" : publicHistoryRows.filter((r) => r.status === key).length}</strong>
+                        <span>{label}</span>
+                      </div>
+                    ))}
+                    <div className="public-history-stat total">
+                      <strong>{publicHistoryLoading ? "—" : publicHistoryRows.length}</strong>
+                      <span>Total Catatan</span>
+                    </div>
+                  </div>
+
+                  <div className="public-history-table-wrap">
+                    <table>
+                      <thead><tr><th>Tanggal</th><th>Status</th></tr></thead>
+                      <tbody>
+                        {publicHistoryLoading ? (
+                          <tr><td colSpan={2} className="empty">Memuat riwayat...</td></tr>
+                        ) : publicHistoryRows.length === 0 ? (
+                          <tr><td colSpan={2} className="empty">Belum ada catatan absensi pada periode ini.</td></tr>
+                        ) : publicHistoryRows.map((record) => (
+                          <tr key={record.id}>
+                            <td className="tabular-nums">{new Date(`${record.attendance_date}T00:00:00`).toLocaleDateString("id-ID", { day: "2-digit", month: "long", year: "numeric" })}</td>
+                            <td><span className={`status-badge ${record.status}`}>{STATUS_LABELS[record.status]}</span></td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  <p className="public-history-privacy">Tampilan publik hanya memuat tanggal dan status absensi. Catatan pribadi tidak ditampilkan.</p>
+                </section>
+              )}
 
               {/* Admin Approval Queue for Host Profile Photo Requests */}
               {isAdmin && pendingPhotoRequests.length > 0 && (
