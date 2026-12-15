@@ -89,10 +89,9 @@ export default function LoginPage() {
       }
 
       if (!adminRow) {
+        await supabase.auth.signOut();
         setBusy(false);
-        setError(
-          `Login berhasil (${data.user.email}), tetapi akun ini belum terdaftar di tabel admin_users (UID: ${data.user.id}).`
-        );
+        setError("Akun berhasil diautentikasi, tetapi tidak memiliki hak administrator. Sesi telah ditutup.");
         return;
       }
 
@@ -101,7 +100,9 @@ export default function LoginPage() {
     } catch (err) {
       setBusy(false);
       setError(
-        err instanceof Error ? err.message : "Terjadi kesalahan saat masuk."
+        err instanceof Error && err.message.includes("Konfigurasi Supabase")
+          ? "Layanan login belum dikonfigurasi dengan benar. Hubungi administrator sistem."
+          : "Tidak dapat memverifikasi login saat ini. Silakan coba lagi."
       );
     }
   }
