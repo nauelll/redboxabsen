@@ -3937,3 +3937,209 @@ html[data-theme="dark"] .pdf-inline-btn:focus-visible {
   outline: 2px solid #FF8792;
   outline-offset: 3px;
 }
+
+
+/* =========================================
+   REDBOX dark mode readability audit
+   Fix table hover, status chips, controls and
+   common secondary text surfaces consistently.
+   ========================================= */
+html[data-theme="dark"] tbody tr {
+  background: #22262D !important;
+}
+html[data-theme="dark"] tbody tr:nth-child(even),
+html[data-theme="dark"] tbody tr:nth-child(even) td {
+  background: #252A32 !important;
+}
+html[data-theme="dark"] tbody tr:nth-child(odd) td {
+  background: #22262D !important;
+}
+html[data-theme="dark"] tbody tr:hover,
+html[data-theme="dark"] tbody tr:hover td {
+  background: #343B46 !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] tbody tr:hover td .muted,
+html[data-theme="dark"] tbody tr:hover td small {
+  color: #D5DCE5 !important;
+}
+html[data-theme="dark"] td,
+html[data-theme="dark"] td * {
+  color: inherit;
+}
+html[data-theme="dark"] .status-badge.full,
+html[data-theme="dark"] .status-option.full {
+  background: #174B35 !important;
+  color: #9BE7BD !important;
+  border-color: #28734F !important;
+}
+html[data-theme="dark"] .status-badge.four_hours,
+html[data-theme="dark"] .status-option.four_hours {
+  background: #51401B !important;
+  color: #FFE08A !important;
+  border-color: #806326 !important;
+}
+html[data-theme="dark"] .status-badge.holiday,
+html[data-theme="dark"] .status-option.holiday {
+  background: #48252D !important;
+  color: #FFB2BA !important;
+  border-color: #85404B !important;
+}
+html[data-theme="dark"] .status-badge.sick,
+html[data-theme="dark"] .status-option.sick {
+  background: #1D3858 !important;
+  color: #A9D1FF !important;
+  border-color: #315B89 !important;
+}
+html[data-theme="dark"] .status-option.chosen {
+  outline: 2px solid currentColor !important;
+  outline-offset: 2px;
+  filter: brightness(1.12);
+}
+html[data-theme="dark"] .status-badge {
+  text-shadow: none !important;
+  font-weight: 700;
+}
+html[data-theme="dark"] .admin-music-status.is-on {
+  background: #174B35 !important;
+  color: #9BE7BD !important;
+}
+html[data-theme="dark"] .admin-music-status.is-off {
+  background: #343B46 !important;
+  color: #D5DCE5 !important;
+}
+html[data-theme="dark"] .admin-music-track,
+html[data-theme="dark"] .admin-music-track.is-active {
+  background: #252A32 !important;
+  color: #F2F4F7 !important;
+  border-color: #454D59 !important;
+}
+html[data-theme="dark"] .admin-music-track.is-active {
+  background: #38252C !important;
+  border-color: #9A3C49 !important;
+}
+html[data-theme="dark"] .admin-music-track-number {
+  background: #343B46 !important;
+  color: #E1E6ED !important;
+}
+html[data-theme="dark"] .admin-music-track.is-active .admin-music-track-number {
+  background: #512A33 !important;
+  color: #FFB2BA !important;
+}
+html[data-theme="dark"] .admin-music-track-info b {
+  color: #F5F7FA !important;
+}
+html[data-theme="dark"] .admin-music-track-info small,
+html[data-theme="dark"] .admin-music-footer,
+html[data-theme="dark"] .admin-music-card-copy,
+html[data-theme="dark"] .admin-music-heading p,
+html[data-theme="dark"] .admin-music-section-head p {
+  color: #B8C1CD !important;
+}
+html[data-theme="dark"] .modal-preview-strip,
+html[data-theme="dark"] .roster-note,
+html[data-theme="dark"] .session-banner,
+html[data-theme="dark"] .session-banner-actions {
+  background: #292F38 !important;
+  color: #E8EDF3 !important;
+  border-color: #454D59 !important;
+}
+html[data-theme="dark"] .modal-preview-strip *,
+html[data-theme="dark"] .session-banner * {
+  color: inherit;
+}
+html[data-theme="dark"] .entry-auth-pane,
+html[data-theme="dark"] .entry-auth-card {
+  background: #22262D;
+  color: #F2F4F7;
+}
+html[data-theme="dark"] .entry-auth-header h2,
+html[data-theme="dark"] .entry-field,
+html[data-theme="dark"] .entry-form label {
+  color: #F2F4F7 !important;
+}
+html[data-theme="dark"] .entry-field input,
+html[data-theme="dark"] .entry-form select,
+html[data-theme="dark"] .entry-form textarea,
+html[data-theme="dark"] .filters select,
+html[data-theme="dark"] .search-box input {
+  background: #191D23 !important;
+  color: #F2F4F7 !important;
+  border-color: #4A5360 !important;
+}
+html[data-theme="dark"] .entry-field input:focus,
+html[data-theme="dark"] .entry-form input:focus,
+html[data-theme="dark"] .entry-form select:focus,
+html[data-theme="dark"] .entry-form textarea:focus {
+  background: #20252D !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .modal-preview-strip,
+html[data-theme="dark"] .modal-preview-strip span,
+html[data-theme="dark"] .modal-preview-strip strong {
+  color: #E9EDF3 !important;
+}
+html[data-theme="dark"] .app-footer,
+html[data-theme="dark"] .app-footer span,
+html[data-theme="dark"] .app-footer small {
+  color: #AEB7C4 !important;
+}
+html[data-theme="dark"] .topbar p,
+html[data-theme="dark"] .topbar small,
+html[data-theme="dark"] .breadcrumb-line,
+html[data-theme="dark"] .section-description,
+html[data-theme="dark"] .panel-description {
+  color: #AEB7C4 !important;
+}
+html[data-theme="dark"] .calendar-day:disabled,
+html[data-theme="dark"] button:disabled {
+  color: #8993A1 !important;
+  opacity: .62 !important;
+}
+html[data-theme="dark"] input[type="checkbox"],
+html[data-theme="dark"] input[type="radio"] {
+  accent-color: #D94150;
+}
+html[data-theme="dark"] .music-widget,
+html[data-theme="dark"] .music-mini {
+  background: rgba(20,23,29,.98) !important;
+  color: #F5F7FA !important;
+  border-color: #4A5360 !important;
+}
+html[data-theme="dark"] .music-track-copy span,
+html[data-theme="dark"] .music-widget-controls,
+html[data-theme="dark"] .music-volume {
+  color: #E9EDF3 !important;
+}
+html[data-theme="dark"] .music-status {
+  color: #B8C1CD !important;
+}
+html[data-theme="dark"] .music-icon-btn,
+html[data-theme="dark"] .music-hide {
+  background: #343B46 !important;
+  color: #F5F7FA !important;
+  border-color: #596474 !important;
+}
+html[data-theme="dark"] .music-icon-btn:hover,
+html[data-theme="dark"] .music-hide:hover {
+  background: #46515F !important;
+  color: #FFFFFF !important;
+}
+html[data-theme="dark"] .music-play-btn {
+  background: linear-gradient(135deg,#D94150,#A92331) !important;
+  color: #FFFFFF !important;
+  border-color: #F06A76 !important;
+}
+html[data-theme="dark"] .music-volume input {
+  accent-color: #F05A68;
+}
+html[data-theme="dark"] ::placeholder {
+  color: #929BA8 !important;
+  opacity: 1;
+}
+html[data-theme="dark"] a:not(.side-nav-btn):not(.entry-public-link) {
+  color: #FF9FA9;
+}
+html[data-theme="dark"] a:not(.side-nav-btn):not(.entry-public-link):hover {
+  color: #FFC0C6;
+}
