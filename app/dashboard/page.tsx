@@ -1364,7 +1364,7 @@ export default function Dashboard() {
                     Ringkasan operasional host live Redbox.
                   </p>
                 </div>
-                <div className="hero-actions">
+                {isAdmin && <div className="hero-actions">
                   <button
                     type="button"
                     className="hero-btn"
@@ -2159,19 +2159,21 @@ export default function Dashboard() {
                                 </button>
                               </>
                             )}
-                            <button
-                              type="button"
-                              className="pdf-inline-btn"
-                              onClick={() => { setExportTarget(h.name); setExportStart(`${month}-01`); const lastDay = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate(); setExportEnd(`${month}-${String(lastDay).padStart(2, "0")}`); setExportModal(true); }}
-                              disabled={exportingTarget !== null}
-                            >
-                              {exportingTarget === h.name ? (
-                                <Loader2 size={14} className="spin-icon" />
-                              ) : (
-                                <Download size={14} />
-                              )}
-                              <span>PDF</span>
-                            </button>
+                            {isAdmin && (
+                              <button
+                                type="button"
+                                className="pdf-inline-btn"
+                                onClick={() => { setExportTarget(h.name); setExportStart(`${month}-01`); const lastDay = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate(); setExportEnd(`${month}-${String(lastDay).padStart(2, "0")}`); setExportModal(true); }}
+                                disabled={exportingTarget !== null}
+                              >
+                                {exportingTarget === h.name ? (
+                                  <Loader2 size={14} className="spin-icon" />
+                                ) : (
+                                  <Download size={14} />
+                                )}
+                                <span>PDF</span>
+                              </button>
+                            )}
                           </div>
                         </div>
 
@@ -2411,23 +2413,25 @@ export default function Dashboard() {
               {filtered.length} catatan ditampilkan
               {selectedDay ? ` · Tanggal ${selectedDay}` : ""}
             </span>
-            <div className="pdf-actions">
-              {hosts.map((h) => (
-                <button
-                  key={h.id}
-                  type="button"
-                  onClick={() => { setExportTarget(h.name); setExportStart(`${month}-01`); const lastDay = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate(); setExportEnd(`${month}-${String(lastDay).padStart(2, "0")}`); setExportModal(true); }}
-                  disabled={exportingTarget !== null}
-                >
-                  {exportingTarget === h.name ? (
-                    <Loader2 size={14} className="spin-icon" />
-                  ) : (
-                    <Download size={14} />
-                  )}
-                  <span>PDF {h.name}</span>
-                </button>
-              ))}
-            </div>
+            {isAdmin && (
+              <div className="pdf-actions">
+                {hosts.map((h) => (
+                  <button
+                    key={h.id}
+                    type="button"
+                    onClick={() => { setExportTarget(h.name); setExportStart(`${month}-01`); const lastDay = new Date(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0).getDate(); setExportEnd(`${month}-${String(lastDay).padStart(2, "0")}`); setExportModal(true); }}
+                    disabled={exportingTarget !== null}
+                  >
+                    {exportingTarget === h.name ? (
+                      <Loader2 size={14} className="spin-icon" />
+                    ) : (
+                      <Download size={14} />
+                    )}
+                    <span>PDF {h.name}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </section>
 
@@ -2586,7 +2590,7 @@ export default function Dashboard() {
 
       {/* Public Profile Photo Request Modal */}
       <AnimatePresence>
-        {exportModal && (
+        {isAdmin && exportModal && (
           <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setExportModal(false)}>
             <motion.div className="modal-card" initial={{ y: 18, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 18, opacity: 0 }} onClick={(e) => e.stopPropagation()}>
               <div className="modal-title-row">
