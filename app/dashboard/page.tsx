@@ -152,6 +152,7 @@ export default function Dashboard() {
   const [exportStart, setExportStart] = useState(() => `${getLocalMonthStr()}-01`);
   const [exportEnd, setExportEnd] = useState(() => getLocalDateStr());
   const [deleteAttendanceModal, setDeleteAttendanceModal] = useState(false);
+  const [deleteAttendanceHost, setDeleteAttendanceHost] = useState<Host>(DEFAULT_HOSTS[0]);
   const [deleteAttendanceStart, setDeleteAttendanceStart] = useState(() => `${getLocalMonthStr()}-01`);
   const [deleteAttendanceEnd, setDeleteAttendanceEnd] = useState(() => getLocalDateStr());
   const [deleteAttendanceCount, setDeleteAttendanceCount] = useState<number | null>(null);
@@ -886,6 +887,7 @@ export default function Dashboard() {
     const { count, error } = await supabase
       .from("attendance")
       .select("id", { count: "exact", head: true })
+      .eq("host", deleteAttendanceHost)
       .gte("attendance_date", deleteAttendanceStart)
       .lte("attendance_date", deleteAttendanceEnd);
     setCheckingDeleteAttendance(false);
@@ -902,6 +904,7 @@ export default function Dashboard() {
       deletingAttendance ||
       deleteAttendanceCount === null ||
       deleteAttendanceCount <= 0 ||
+      !deleteAttendanceHost ||
       !deleteAttendanceStart ||
       !deleteAttendanceEnd ||
       deleteAttendanceStart > deleteAttendanceEnd
@@ -912,6 +915,7 @@ export default function Dashboard() {
     const { data, error } = await supabase
       .from("attendance")
       .delete()
+      .eq("host", deleteAttendanceHost)
       .gte("attendance_date", deleteAttendanceStart)
       .lte("attendance_date", deleteAttendanceEnd)
       .select("id");
@@ -925,7 +929,7 @@ export default function Dashboard() {
     const deletedCount = data?.length ?? 0;
     setDeleteAttendanceModal(false);
     setDeleteAttendanceCount(null);
-    setMessage(`${deletedCount} data absensi tanggal ${deleteAttendanceStart} sampai ${deleteAttendanceEnd} berhasil dihapus.`);
+    setMessage(`${deletedCount} data absensi host ${deleteAttendanceHost} tanggal ${deleteAttendanceStart} sampai ${deleteAttendanceEnd} berhasil dihapus.`);
     await load(true);
   }
 
@@ -2343,6 +2347,18 @@ export default function Dashboard() {
                 <p className="form-hint">
                   Gunakan hanya untuk periode gaji yang sudah dibayar. Data yang dihapus tidak dapat dikembalikan dari aplikasi.
                 </p>
+                <label>Host yang akan dihapus
+                  <select
+                    value={deleteAttendanceHost}
+                    onChange={(e) => {
+                      setDeleteAttendanceHost(e.target.value);
+                      setDeleteAttendanceCount(null);
+                    }}
+                    disabled={deletingAttendance || checkingDeleteAttendance || activeHostNames.length === 0}
+                  >
+                    {activeHostNames.map((name) => <option key={name} value={name}>{name}</option>)}
+                  </select>
+                </label>
                 <label>Dari tanggal
                   <input
                     type="date"
@@ -2378,7 +2394,7 @@ export default function Dashboard() {
                     type="button"
                     className="primary-btn"
                     onClick={previewAttendanceDeletion}
-                    disabled={checkingDeleteAttendance || deletingAttendance || !deleteAttendanceStart || !deleteAttendanceEnd || deleteAttendanceStart > deleteAttendanceEnd}
+                    disabled={checkingDeleteAttendance || deletingAttendance || !deleteAttendanceHost || !deleteAttendanceStart || !deleteAttendanceEnd || deleteAttendanceStart > deleteAttendanceEnd}
                   >
                     {checkingDeleteAttendance ? <Loader2 size={16} className="spin-icon" /> : <Search size={16} />}
                     <span>Periksa Data</span>
@@ -2390,7 +2406,7 @@ export default function Dashboard() {
                       <>
                         <strong>Peringatan: {deleteAttendanceCount} data akan dihapus permanen.</strong>
                         <p>
-                          Periode {deleteAttendanceStart} sampai {deleteAttendanceEnd}. Pastikan gaji untuk seluruh periode ini sudah dibayar. Tindakan ini tidak bisa dibatalkan.
+                          Host {deleteAttendanceHost}, periode {deleteAttendanceStart} sampai {deleteAttendanceEnd}. Pastikan gaji host ini untuk periode tersebut sudah dibayar. Data host lain tidak akan terhapus. Tindakan ini tidak bisa dibatalkan.
                         </p>
                         <div className="modal-actions">
                           <button
