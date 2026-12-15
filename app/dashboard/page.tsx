@@ -29,6 +29,7 @@ import {
   CheckCircle2,
   Clock3,
   Download,
+  FileSpreadsheet,
   HeartPulse,
   ImagePlus,
   Loader2,
@@ -871,6 +872,56 @@ export default function Dashboard() {
     await Promise.all([loadHosts(), loadPhotoRequests()]);
   }
 
+  async function handleBackupAllAttendance() {
+    if (!isAdmin || exportingTarget !== null) return;
+    setExportingTarget("Backup");
+    try {
+      const pageSize = 1000;
+      let from = 0;
+      let allRows: Attendance[] = [];
+      while (true) {
+        const { data, error } = await supabase
+          .from("attendance")
+          .select("id,attendance_date,host,status,note,created_at,updated_at")
+          .order("attendance_date", { ascending: true })
+          .order("host", { ascending: true })
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        const page = (data || []) as Attendance[];
+        allRows = allRows.concat(page);
+        if (page.length < pageSize) break;
+        from += pageSize;
+      }
+      const columns = [
+        ["id", "ID"], ["attendance_date", "Tanggal"], ["host", "Host"],
+        ["status", "Status"], ["note", "Catatan"], ["created_at", "Dibuat"],
+        ["updated_at", "Diperbarui"],
+      ] as const;
+      const escapeCsv = (value: unknown) => {
+        const valueText = value === null || value === undefined ? "" : String(value);
+        return `"${valueText.replace(/"/g, '""')}"`;
+      };
+      const csv = [
+        columns.map(([, label]) => escapeCsv(label)).join(","),
+        ...allRows.map((row) => columns.map(([key]) => escapeCsv(row[key])).join(",")),
+      ].join("\r\n");
+      const blob = new Blob(["\\uFEFF", csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `REDBOX-Backup-Data-Absensi-${getLocalDateStr()}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      setMessage(`Backup berhasil: ${allRows.length.toLocaleString("id-ID")} data absensi diekspor.`);
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Gagal membuat backup data absensi.");
+    } finally {
+      setExportingTarget(null);
+    }
+  }
+
   async function handleExport(target: Host) {
     if (!exportStart || !exportEnd || exportStart > exportEnd) {
       setMessage("Rentang tanggal PDF tidak valid.");
@@ -1096,6 +1147,17 @@ export default function Dashboard() {
             </label>
 
             {isAdmin ? (
+              <>
+              <button
+                type="button"
+                className="topbar-cta secondary"
+                onClick={handleBackupAllAttendance}
+                disabled={exportingTarget !== null}
+                title="Ekspor seluruh riwayat absensi untuk backup"
+              >
+                {exportingTarget === "Backup" ? <Loader2 size={15} className="spin-icon" /> : <FileSpreadsheet size={15} />}
+                <span>Backup Excel</span>
+              </button>
               <button
                 type="button"
                 className="topbar-cta secondary"
@@ -1114,6 +1176,7 @@ export default function Dashboard() {
                 )}
                 <span>Ekspor PDF</span>
               </button>
+              </>
             ) : (
               <button
                 type="button"
