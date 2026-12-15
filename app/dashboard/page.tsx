@@ -1256,7 +1256,7 @@ export default function Dashboard() {
             </label>
 
             {isAdmin ? (
-              <>
+              <div className="topbar-admin-actions">
               <button
                 type="button"
                 className="topbar-cta secondary"
@@ -1300,7 +1300,7 @@ export default function Dashboard() {
                 )}
                 <span>Ekspor PDF</span>
               </button>
-              </>
+              </div>
             ) : (
               <button
                 type="button"
