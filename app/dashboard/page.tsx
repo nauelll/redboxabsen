@@ -1167,16 +1167,18 @@ export default function Dashboard() {
               </button>
             );
           })}
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard/visitors")}
-            className="side-nav-btn"
-          >
-            <span className="side-nav-content">
-              <Globe2 size={17} />
-              <span>Pengunjung Website</span>
-            </span>
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => router.push("/dashboard/visitors")}
+              className="side-nav-btn"
+            >
+              <span className="side-nav-content">
+                <Globe2 size={17} />
+                <span>Pengunjung Website</span>
+              </span>
+            </button>
+          )}
         </nav>
 
         <div className="sidebar-spacer" />
@@ -1343,14 +1345,16 @@ export default function Dashboard() {
               )}
             </button>
           ))}
-          <button
-            type="button"
-            onClick={() => router.push("/dashboard/visitors")}
-            className="mobile-tab-btn"
-          >
-            <Globe2 size={17} />
-            <span>Pengunjung Website</span>
-          </button>
+          {isAdmin && (
+            <button
+              type="button"
+              onClick={() => router.push("/dashboard/visitors")}
+              className="mobile-tab-btn"
+            >
+              <Globe2 size={17} />
+              <span>Pengunjung Website</span>
+            </button>
+          )}
         </div>
 
         <AnimatePresence mode="wait">
