@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import MusicPlayer from "@/components/MusicPlayer";
+import VisitorTrackerWrapper from "@/components/VisitorTrackerWrapper";
 
 export const metadata: Metadata = {
   title: "REDBOX Live Attendance — Nauell Tech",
@@ -25,7 +26,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="id">
-      <body>{children}<MusicPlayer /></body>
+      <body>{children}<MusicPlayer /><VisitorTrackerWrapper /></body>
     </html>
   );
 }
