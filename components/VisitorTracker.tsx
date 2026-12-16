@@ -29,12 +29,15 @@ export default function VisitorTracker() {
     if (!pathname) return;
     const visitorId = getVisitorId();
     const page = pathname + (searchParams?.toString() ? `?${searchParams.toString()}` : "");
-    fetch("/api/visitor", {
+    const sendHeartbeat = () => fetch("/api/visitor", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ visitorId, page, referrer: document.referrer || null }),
       keepalive: true,
     }).catch(() => {});
+    sendHeartbeat();
+    const heartbeat = window.setInterval(sendHeartbeat, 45000);
+    return () => window.clearInterval(heartbeat);
   }, [pathname, searchParams]);
 
   function dismiss() {
