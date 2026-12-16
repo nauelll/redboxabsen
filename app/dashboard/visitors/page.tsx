@@ -20,6 +20,7 @@ export default function VisitorDashboard() {
   const [active, setActive] = useState(0);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
+  const [refreshing, setRefreshing] = useState(false);
   const [updatedAt, setUpdatedAt] = useState<Date | null>(null);
 
   const load = useCallback(async () => {
@@ -35,6 +36,13 @@ export default function VisitorDashboard() {
     } catch (e) { setError(e instanceof Error ? e.message : "Terjadi kesalahan."); }
     finally { setLoading(false); }
   }, []);
+
+  const refreshNow = async () => {
+    if (refreshing) return;
+    setRefreshing(true);
+    await load();
+    setRefreshing(false);
+  };
 
   useEffect(() => {
     load();
@@ -66,7 +74,7 @@ export default function VisitorDashboard() {
         <div style={{fontSize:13,color:"#7b818b",marginBottom:9}}>REDBOX <span style={{padding:"0 7px"}}>/</span> Operasional <span style={{padding:"0 7px"}}>·</span> Monitoring Website</div>
         <div style={{display:"flex",justifyContent:"space-between",alignItems:"end",gap:14,flexWrap:"wrap",marginBottom:22}}>
           <div><h1 style={{fontSize:"clamp(29px,4vw,38px)",lineHeight:1.1,fontWeight:850,letterSpacing:"-1.2px",margin:"0 0 7px"}}>Pengunjung Website</h1><p style={{margin:0,color:"#737984",fontSize:14}}>Pantau aktivitas pengunjung, termasuk pengunjung yang tidak login.</p></div>
-          <button onClick={load} style={{display:"inline-flex",alignItems:"center",gap:9,border:0,borderRadius:12,padding:"12px 17px",background:"#c52236",color:"#fff",fontWeight:750,cursor:"pointer",boxShadow:"0 5px 12px #c522362b"}}><RefreshCw size={16}/> Perbarui Data</button>
+          <button onClick={refreshNow} disabled={refreshing} aria-live="polite" style={{display:"inline-flex",alignItems:"center",gap:9,border:0,borderRadius:12,padding:"12px 17px",background:refreshing?"#8f2634":"#c52236",color:"#fff",fontWeight:750,cursor:refreshing?"wait":"pointer",opacity:refreshing?.8:1,boxShadow:"0 5px 12px #c522362b"}}><RefreshCw size={16} style={{animation:refreshing?"spin 1s linear infinite":"none"}}/>{refreshing?"Memperbarui...":"Perbarui Data"}</button>
         </div>
 
         {error && <div style={{padding:14,background:"#fff0f1",color:"#a51d2b",border:"1px solid #ffd5da",borderRadius:13,marginBottom:18}}>{error}</div>}
