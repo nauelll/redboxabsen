@@ -46,7 +46,7 @@ as $$
   on conflict (visitor_id) do update set
     last_seen_at = now(),
     last_page = excluded.last_page,
-    pageviews = public.website_visitors.pageviews + 1,
+    pageviews = public.website_visitors.pageviews + case when public.website_visitors.last_page is distinct from excluded.last_page then 1 else 0 end,
     ip_address = excluded.ip_address,
     user_agent = excluded.user_agent,
     device = excluded.device,
