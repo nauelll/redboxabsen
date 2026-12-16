@@ -1167,18 +1167,16 @@ export default function Dashboard() {
               </button>
             );
           })}
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => router.push("/dashboard/visitors")}
-              className="side-nav-btn"
-            >
-              <span className="side-nav-content">
-                <Globe2 size={17} />
-                <span>Pengunjung Website</span>
-              </span>
-            </button>
-          )}
+          <button
+            type="button"
+            onClick={() => router.push("/dashboard/visitors")}
+            className="side-nav-btn"
+          >
+            <span className="side-nav-content">
+              <Globe2 size={17} />
+              <span>Pengunjung Website</span>
+            </span>
+          </button>
         </nav>
 
         <div className="sidebar-spacer" />
