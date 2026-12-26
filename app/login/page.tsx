@@ -129,15 +129,28 @@ export default function LoginPage() {
         >
           <div className="entry-showcase-bg" />
           <div className="entry-showcase-inner entry-showcase-minimal">
+            <div className="entry-brand">
+              <img className="entry-logo" src="/redbox-logo.png" alt="REDBOX" />
+              <div>
+                <strong>REDBOX OFFICIAL</strong>
+                <span>LIVE ATTENDANCE SYSTEM</span>
+              </div>
+            </div>
+            <div className="entry-hero">
+              <p className="entry-kicker">STUDIO OPERATIONS · 2026</p>
+              <h1>Disiplin dalam jadwal.<br /><em>Terukur dalam performa.</em></h1>
+              <p className="entry-lead">Satu tempat untuk memantau kehadiran host, melihat riwayat, dan menjaga operasional studio tetap tertata.</p>
+            </div>
             <div className="entry-showcase-foot entry-showcase-minimal-foot">
               <button
                 type="button"
                 className="entry-public-link"
                 onClick={() => router.push("/dashboard")}
               >
-                <span>Buka Dashboard Publik</span>
+                <span>Lihat Dashboard Publik</span>
                 <ArrowUpRight size={16} />
               </button>
+              <span className="entry-foot-meta">Powered by Nauell Tech</span>
             </div>
           </div>
         </motion.section>
