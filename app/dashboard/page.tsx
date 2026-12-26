@@ -35,6 +35,7 @@ import {
   ImagePlus,
   Loader2,
   LogIn,
+  DoorOpen,
   LogOut,
   Music2,
   Palmtree,
@@ -1120,9 +1121,9 @@ export default function Dashboard() {
       <LaunchSplash subtitle="Memuat Ruang Operasional REDBOX" durationMs={620} />
 
       <aside className="sidebar">
-        <div className="sidebar-brand">
+        <div className="sidebar-brand sidebar-brand-logo-only">
           {logoFailed ? (
-            <div className="side-logo-fallback">RB</div>
+            <div className="side-logo-fallback" aria-label="Logo REDBOX">RB</div>
           ) : (
             <img
               className="side-logo"
@@ -1132,10 +1133,6 @@ export default function Dashboard() {
               onError={() => setLogoFailed(true)}
             />
           )}
-          <div>
-            <b>REDBOX OFFICIAL</b>
-            <small>LIVE ABSEN</small>
-          </div>
         </div>
 
         <div className="side-caption">Navigasi</div>
@@ -1227,11 +1224,12 @@ export default function Dashboard() {
           ) : (
             <button
               type="button"
-              className="sidebar-login-btn"
+              className="sidebar-login-btn sidebar-login-icon-only"
               onClick={() => router.push("/login")}
+              aria-label="Masuk admin"
+              title="Masuk admin"
             >
-              <LogIn size={16} />
-              <span>Menu Masuk Admin</span>
+              <DoorOpen size={19} strokeWidth={2} />
             </button>
           )}
         </div>
