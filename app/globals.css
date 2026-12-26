@@ -4459,84 +4459,18 @@ html[data-theme="dark"] .public-history-filters input { background:#171b21; colo
 }
 
 
-/* Festive snowfall + colorful fireworks; decorative and non-interactive */
-.seasonal-snow {
-  z-index: 80;
-}
-.snowflake {
-  text-shadow: 0 0 7px rgba(255,255,255,.7), 0 1px 5px rgba(80,100,130,.3);
-  will-change: transform;
-}
-.seasonal-fireworks {
-  position: fixed;
-  inset: 0;
-  z-index: 81;
-  overflow: hidden;
-  pointer-events: none;
-  contain: strict;
-}
-.firework-burst {
-  --firework-color: #ffe58a;
-  position: absolute;
-  width: 2px;
-  height: 2px;
-  opacity: 0;
-  animation: firework-launch 5.8s ease-in-out infinite;
-}
-.firework-red { --firework-color: #ff526d; }
-.firework-blue { --firework-color: #6edbff; }
-.firework-pink { --firework-color: #ff8de1; }
-.firework-gold { --firework-color: #ffe58a; }
-.firework-particle {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 2px;
-  height: 34px;
-  border-radius: 99px;
-  background: linear-gradient(to top, transparent, var(--firework-color) 35%, #fff 100%);
-  box-shadow: 0 0 7px var(--firework-color), 0 0 13px var(--firework-color);
-  transform-origin: 50% 100%;
-  transform: translate(-50%, -100%) rotate(var(--angle)) translateY(-5px) scaleY(.15);
-  animation: firework-particle 1.35s ease-out infinite;
-}
-.firework-particle:nth-child(3n) { height: 25px; }
-.firework-particle:nth-child(3n + 1) { height: 42px; }
-.firework-core {
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  left: -3px;
-  top: -3px;
-  border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 0 12px 5px var(--firework-color), 0 0 25px 9px var(--firework-color);
-  animation: firework-core 1.35s ease-out infinite;
-}
-@keyframes firework-launch {
-  0%, 8% { opacity: 0; transform: scale(.15); }
-  12% { opacity: 1; transform: scale(1); }
-  30% { opacity: 0; transform: scale(1.08); }
-  100% { opacity: 0; transform: scale(.15); }
-}
-@keyframes firework-particle {
-  0% { opacity: 0; transform: translate(-50%, -100%) rotate(var(--angle)) translateY(-3px) scaleY(.12); }
-  12% { opacity: 1; }
-  72% { opacity: .9; }
-  100% { opacity: 0; transform: translate(-50%, -100%) rotate(var(--angle)) translateY(-48px) scaleY(1); }
-}
-@keyframes firework-core {
-  0%, 8% { opacity: 0; transform: scale(.1); }
-  16% { opacity: 1; transform: scale(1.5); }
-  55%, 100% { opacity: 0; transform: scale(.1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .snowflake, .firework-burst, .firework-particle, .firework-core {
-    animation-duration: 30s;
-  }
-}
-
-
+/* Natural layered snowfall, pointer aura and touch feedback */
+.seasonal-snow { position:fixed; inset:0; z-index:80; overflow:hidden; pointer-events:none; contain:strict; }
+.snowflake { position:absolute; top:-12px; display:block; border-radius:50%; background:radial-gradient(circle at 32% 28%, #fff 0%, rgba(255,255,255,.96) 28%, rgba(225,239,255,.72) 62%, rgba(205,224,245,.08) 100%); box-shadow:0 0 3px rgba(255,255,255,.72),0 0 9px rgba(215,232,255,.32); will-change:transform; animation-name:redbox-natural-snowfall; animation-timing-function:linear; animation-iteration-count:infinite; }
+@keyframes redbox-natural-snowfall { 0%{transform:translate3d(0,-3vh,0)} 25%{transform:translate3d(calc(var(--snow-drift)*.45),25vh,0)} 50%{transform:translate3d(calc(var(--snow-drift)*-.25),52vh,0)} 75%{transform:translate3d(calc(var(--snow-drift)*.7),78vh,0)} 100%{transform:translate3d(var(--snow-drift),112vh,0)} }
+.cursor-aura { position:fixed; z-index:79; left:var(--pointer-x,-100px); top:var(--pointer-y,-100px); width:190px; height:190px; border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); background:radial-gradient(circle,rgba(210,226,248,.16) 0%,rgba(210,226,248,.07) 34%,transparent 72%); opacity:.85; transition:opacity .2s ease; }
+.touch-ripple { position:fixed; z-index:82; left:var(--touch-x,-100px); top:var(--touch-y,-100px); width:12px; height:12px; border:1px solid rgba(214,231,255,.9); border-radius:50%; pointer-events:none; opacity:0; transform:translate(-50%,-50%) scale(.2); }
+.touch-ripple-active .touch-ripple { animation:redbox-touch-ripple .65s ease-out both; }
+@keyframes redbox-touch-ripple { 0%{opacity:.75;transform:translate(-50%,-50%) scale(.2)} 100%{opacity:0;transform:translate(-50%,-50%) scale(8)} }
+button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]) { transition:transform .22s cubic-bezier(.2,.75,.25,1),box-shadow .22s ease; will-change:transform; }
+button.music-mini,button.music-icon-btn,button.music-play-btn { transform:none !important; }
+@media (hover:none),(pointer:coarse) { .cursor-aura{display:none} }
+@media (prefers-reduced-motion:reduce) { .snowflake{animation-duration:45s!important} .touch-ripple-active .touch-ripple{animation-duration:.2s} }
 /* More natural snow buildup along button edges */
 button:not([data-snow="off"]) {
   position: relative;
