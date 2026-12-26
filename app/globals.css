@@ -4537,30 +4537,45 @@ html[data-theme="dark"] .public-history-filters input { background:#171b21; colo
 }
 
 
-/* Snow caps resting on interactive buttons */
+/* More natural snow buildup along button edges */
 button:not([data-snow="off"]) {
   position: relative;
+}
+button:not([data-snow="off"])::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  top: -2px;
+  left: 3px;
+  right: 3px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(179, 199, 218, .48);
+  filter: blur(3px);
 }
 button:not([data-snow="off"])::after {
   content: "";
   position: absolute;
   z-index: 3;
   pointer-events: none;
-  top: -3px;
-  left: 2px;
-  right: 2px;
-  height: 10px;
-  border-radius: 9px 10px 4px 5px;
+  top: -5px;
+  left: -1px;
+  right: -1px;
+  height: 16px;
+  border-radius: 45% 55% 38% 42% / 70% 78% 25% 30%;
   background:
-    radial-gradient(ellipse at 12% 72%, #fff 0 5px, transparent 5.8px),
-    radial-gradient(ellipse at 29% 40%, #fff 0 6px, transparent 6.8px),
-    radial-gradient(ellipse at 49% 65%, #fafdff 0 7px, transparent 7.8px),
-    radial-gradient(ellipse at 70% 38%, #fff 0 6px, transparent 6.8px),
-    radial-gradient(ellipse at 89% 66%, #f7fbff 0 6px, transparent 6.8px),
-    linear-gradient(180deg, #fff 0%, #edf6ff 68%, rgba(220,235,248,.92) 100%);
-  clip-path: polygon(0 45%, 8% 25%, 17% 48%, 27% 8%, 38% 42%, 50% 16%, 62% 43%, 73% 9%, 84% 42%, 94% 19%, 100% 48%, 100% 100%, 0 100%);
-  filter: drop-shadow(0 1px 2px rgba(60,85,110,.24));
-  opacity: .96;
+    radial-gradient(ellipse at 8% 83%, #dce9f4 0 2px, transparent 3px),
+    radial-gradient(ellipse at 19% 34%, #fff 0 7px, transparent 8px),
+    radial-gradient(ellipse at 36% 58%, #f8fcff 0 6px, transparent 7px),
+    radial-gradient(ellipse at 55% 30%, #fff 0 8px, transparent 9px),
+    radial-gradient(ellipse at 75% 52%, #f7fbff 0 7px, transparent 8px),
+    radial-gradient(ellipse at 94% 40%, #fff 0 6px, transparent 7px),
+    linear-gradient(180deg, #ffffff 0%, #f7fbff 38%, #e8f1f8 76%, #cbdbe9 100%);
+  clip-path: polygon(0 42%, 5% 31%, 11% 39%, 16% 14%, 23% 27%, 29% 42%, 37% 23%, 44% 34%, 51% 8%, 59% 27%, 66% 38%, 73% 19%, 81% 31%, 88% 12%, 94% 32%, 100% 25%, 100% 67%, 96% 78%, 92% 68%, 88% 94%, 82% 72%, 75% 84%, 69% 67%, 62% 77%, 55% 65%, 48% 86%, 41% 68%, 34% 82%, 27% 64%, 20% 79%, 14% 61%, 8% 76%, 3% 61%);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.98), 0 2px 3px rgba(48,70,94,.2);
+  filter: drop-shadow(0 1px 1px rgba(40,61,82,.18));
+  opacity: .98;
   transition: transform 180ms ease, opacity 180ms ease;
 }
 button:not([data-snow="off"]):hover::after {
