@@ -4724,3 +4724,80 @@ button:not([data-snow="off"])::after { display:none !important; content:none !im
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; transition-duration:.01ms !important; }
 }
+
+
+/* Sticky compact dashboard masthead and icon-only admin entry */
+.sidebar {
+  z-index: 60;
+}
+.sidebar-brand-logo-only {
+  justify-content: flex-start;
+  padding: 0 4px 18px;
+  min-height: 58px;
+}
+.sidebar-brand-logo-only .side-logo,
+.sidebar-brand-logo-only .side-logo-fallback {
+  width: 46px;
+  height: 46px;
+}
+.sidebar-login-icon-only {
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  margin-inline: auto;
+  border-radius: 11px;
+  color: #fff;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.16);
+}
+.sidebar-login-icon-only:hover {
+  color: #fff;
+  background: #c51f32;
+  border-color: #c51f32;
+}
+@media (max-width: 760px) {
+  .sidebar {
+    position: sticky !important;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    height: auto !important;
+    min-height: 62px;
+    padding: 9px 14px !important;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background: #171719 !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.14);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .sidebar-brand-logo-only {
+    min-height: 42px;
+    padding: 0 !important;
+    border: 0 !important;
+  }
+  .sidebar-brand-logo-only .side-logo,
+  .sidebar-brand-logo-only .side-logo-fallback {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+  }
+  .sidebar-bottom {
+    display: flex;
+    align-items: center;
+    padding: 0 !important;
+    margin-left: auto;
+    border: 0 !important;
+  }
+  .sidebar-login-icon-only {
+    width: 42px;
+    min-width: 42px;
+    height: 42px;
+    min-height: 42px;
+    margin: 0;
+    border-radius: 10px;
+  }
+}
