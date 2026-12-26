@@ -30,11 +30,6 @@ export default function SeasonalSnow() {
     const root = document.documentElement;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const buttons = finePointer
-      ? Array.from(document.querySelectorAll<HTMLElement>(
-          'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
-        ))
-      : [];
     let activeButton: HTMLElement | null = null;
     let frame = 0;
     let latestEvent: PointerEvent | null = null;
@@ -51,7 +46,7 @@ export default function SeasonalSnow() {
       );
       if (activeButton !== target) {
         if (activeButton) activeButton.style.transform = "";
-        activeButton = target && buttons.includes(target) ? target : null;
+        activeButton = target;
       }
       if (!activeButton) return;
       const rect = activeButton.getBoundingClientRect();
@@ -77,13 +72,11 @@ export default function SeasonalSnow() {
       root.classList.add("santa-pop-active");
     };
 
-    if (!reducedMotion) {
+    if (finePointer && !reducedMotion) {
       document.addEventListener("pointermove", onMove, { passive: true });
-      document.addEventListener("pointerdown", onDown, { passive: true });
       window.addEventListener("pointerleave", onLeave);
-    } else {
-      document.addEventListener("pointerdown", onDown, { passive: true });
     }
+    document.addEventListener("pointerdown", onDown, { passive: true });
 
     return () => {
       if (frame) window.cancelAnimationFrame(frame);
