@@ -4524,3 +4524,17 @@ button:not([data-snow="off"])::after {
   filter: drop-shadow(0 1px 1px rgba(40,61,82,.2));
   opacity: .98;
 }
+
+
+/* Performance tuning: fewer animated layers on touch devices */
+@media (max-width: 760px) {
+  .snowflake:nth-child(n + 15) { display: none; }
+  .touch-santa { width: min(170px, 42vw); }
+  .cursor-aura { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snowflake { animation: none !important; }
+  .hero-marquee-track { animation: none !important; }
+  .touch-santa { display: none; }
+  button { scroll-behavior: auto; }
+}
