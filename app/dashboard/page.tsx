@@ -139,6 +139,7 @@ export default function Dashboard() {
   const [status, setStatus] = useState("Semua");
   const [month, setMonth] = useState(() => getLocalMonthStr());
   const [search, setSearch] = useState("");
+  const [hostSearch, setHostSearch] = useState("");
   const [date, setDate] = useState(() => getLocalDateStr());
   const [todayLabel, setTodayLabel] = useState("");
   const [todayIso, setTodayIso] = useState("");
@@ -439,6 +440,24 @@ export default function Dashboard() {
     rows.forEach((r) => result[r.status]++);
     return result;
   }, [rows]);
+
+  const todayAttendanceCounts = useMemo(() => {
+    const result: Record<Status, number> = {
+      full: 0,
+      four_hours: 0,
+      holiday: 0,
+      sick: 0,
+    };
+    const currentDate = todayIso || getLocalDateStr();
+    rows.filter((record) => record.attendance_date === currentDate)
+      .forEach((record) => result[record.status]++);
+    return result;
+  }, [rows, todayIso]);
+
+  const visibleHosts = useMemo(
+    () => hosts.filter((person) => person.name.toLowerCase().includes(hostSearch.trim().toLowerCase())),
+    [hosts, hostSearch]
+  );
 
   async function save(e: React.FormEvent) {
     e.preventDefault();
@@ -1406,6 +1425,22 @@ export default function Dashboard() {
                 </div>}
               </section>
 
+              <section className="today-summary" aria-label="Ringkasan kehadiran hari ini">
+                <div className="today-summary-heading">
+                  <div>
+                    <p className="panel-kicker">KEHADIRAN TERCATAT</p>
+                    <h3>Ringkasan Hari Ini</h3>
+                  </div>
+                  <span>{todayIso ? new Date(`${todayIso}T00:00:00`).toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" }) : "Hari ini"}</span>
+                </div>
+                <div className="today-summary-grid">
+                  <div className="today-summary-card tone-full"><span>Hadir Full</span><strong>{loading ? "—" : todayAttendanceCounts.full}</strong></div>
+                  <div className="today-summary-card tone-four"><span>Hadir 4 Jam</span><strong>{loading ? "—" : todayAttendanceCounts.four_hours}</strong></div>
+                  <div className="today-summary-card tone-holiday"><span>Libur / Izin</span><strong>{loading ? "—" : todayAttendanceCounts.holiday}</strong></div>
+                  <div className="today-summary-card tone-sick"><span>Sakit</span><strong>{loading ? "—" : todayAttendanceCounts.sick}</strong></div>
+                </div>
+              </section>
+
               <section className="stat-grid">
                 <Stat
                   icon={<CheckCircle2 size={17} />}
@@ -1862,8 +1897,22 @@ export default function Dashboard() {
                   <span className="public-host-count">{hosts.length} Host</span>
                 </div>
 
+                <label className="host-directory-search">
+                  <Search size={16} />
+                  <input
+                    type="search"
+                    value={hostSearch}
+                    onChange={(event) => setHostSearch(event.target.value)}
+                    placeholder="Cari nama host..."
+                    aria-label="Cari nama host"
+                  />
+                  {hostSearch && (
+                    <button type="button" onClick={() => setHostSearch("")} aria-label="Hapus pencarian">×</button>
+                  )}
+                </label>
+
                 <div className="public-host-grid">
-                  {hosts.map((person) => (
+                  {visibleHosts.length > 0 ? visibleHosts.map((person) => (
                     <article className={`public-host-card ${publicHistoryHost?.id === person.id ? "selected" : ""}`} key={person.id}>
                       <div className="public-host-photo">
                         <HostAvatar name={person.name} avatarUrl={person.avatar_url} size="lg" />
@@ -1877,7 +1926,9 @@ export default function Dashboard() {
                         </button>
                       </div>
                     </article>
-                  ))}
+                  )) : (
+                    <p className="host-directory-empty">Tidak ada host yang cocok dengan pencarian.</p>
+                  )}
                 </div>
               </section>
 
