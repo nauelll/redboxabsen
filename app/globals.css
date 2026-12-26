@@ -5376,3 +5376,70 @@ html[data-theme="dark"] ::selection { background:#71303B; color:#fff; }
     color:#C3CBD5;
   }
 }
+
+
+/* REDBOX OFFICIAL — dimensional 3D wordmark */
+.hero-signature-frame {
+  perspective: 900px;
+  transform-style: preserve-3d;
+}
+.hero-signature-title {
+  perspective: 900px;
+  transform-style: preserve-3d;
+  transform: rotateX(5deg);
+}
+.hero-signature-title span,
+.hero-signature-title em {
+  position:relative;
+  transform: translateZ(18px) rotateX(-2deg);
+  transform-origin:50% 60%;
+  -webkit-text-stroke: .35px rgba(255,255,255,.72);
+  text-shadow:
+    0 1px 0 #f5c4ca,
+    0 2px 0 #dc7886,
+    0 3px 0 #b94a5b,
+    0 4px 0 #8d2638,
+    0 7px 12px rgba(0,0,0,.34),
+    0 13px 22px rgba(0,0,0,.2);
+  animation:
+    redbox-wordmark-shine 7s ease-in-out infinite,
+    redbox-wordmark-3d 5.8s ease-in-out infinite;
+  will-change: transform, background-position;
+}
+.hero-signature-title em {
+  animation-delay: .35s, .5s;
+}
+@keyframes redbox-wordmark-3d {
+  0%,100% { transform:translate3d(0,0,18px) rotateX(-2deg) rotateY(-1deg); }
+  50% { transform:translate3d(0,-4px,25px) rotateX(2deg) rotateY(1deg); }
+}
+.hero-signature-frame:hover .hero-signature-title span,
+.hero-signature-frame:hover .hero-signature-title em {
+  animation-play-state:paused;
+  transform:translate3d(0,-5px,30px) rotateX(3deg) rotateY(-2deg);
+  text-shadow:
+    0 1px 0 #f5c4ca,
+    0 2px 0 #dc7886,
+    0 3px 0 #b94a5b,
+    0 4px 0 #8d2638,
+    0 8px 14px rgba(0,0,0,.38),
+    0 17px 28px rgba(0,0,0,.24);
+}
+@media (max-width:760px) {
+  .hero-signature-title { transform:rotateX(3deg); }
+  .hero-signature-title span,
+  .hero-signature-title em {
+    text-shadow:
+      0 1px 0 #e9aab3,
+      0 2px 0 #c85e6d,
+      0 3px 0 #942f40,
+      0 6px 12px rgba(0,0,0,.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-signature-title span,
+  .hero-signature-title em {
+    animation:none !important;
+    transform:translateZ(18px);
+  }
+}
