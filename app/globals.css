@@ -4472,7 +4472,7 @@ button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magn
 button.music-mini,button.music-icon-btn,button.music-play-btn { transform:none !important; }
 @media (hover:none),(pointer:coarse) { .cursor-aura{display:none} }
 @media (prefers-reduced-motion:reduce) { .snowflake{animation-duration:45s!important} .santa-pop-active .touch-santa{animation-duration:.7s} }
-/* More natural snow buildup along button edges */
+/* Photorealistic-looking static snow buildup on button edges */
 button:not([data-snow="off"]) {
   position: relative;
 }
@@ -4481,12 +4481,15 @@ button:not([data-snow="off"])::before {
   position: absolute;
   z-index: 2;
   pointer-events: none;
-  top: -2px;
-  left: 3px;
-  right: 3px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(179, 199, 218, .48);
+  top: -3px;
+  left: 2px;
+  right: 2px;
+  height: 11px;
+  border-radius: 48% 52% 42% 38%;
+  background:
+    radial-gradient(ellipse at 14% 75%, rgba(177,198,218,.58), transparent 48%),
+    radial-gradient(ellipse at 76% 70%, rgba(177,198,218,.42), transparent 52%),
+    linear-gradient(180deg, rgba(255,255,255,.88), rgba(218,232,245,.3));
   filter: blur(3px);
 }
 button:not([data-snow="off"])::after {
@@ -4497,26 +4500,27 @@ button:not([data-snow="off"])::after {
   top: -5px;
   left: -1px;
   right: -1px;
-  height: 16px;
-  border-radius: 45% 55% 38% 42% / 70% 78% 25% 30%;
+  height: 17px;
+  border-radius: 46% 54% 39% 43% / 68% 78% 25% 31%;
   background:
-    radial-gradient(ellipse at 8% 83%, #dce9f4 0 2px, transparent 3px),
-    radial-gradient(ellipse at 19% 34%, #fff 0 7px, transparent 8px),
-    radial-gradient(ellipse at 36% 58%, #f8fcff 0 6px, transparent 7px),
-    radial-gradient(ellipse at 55% 30%, #fff 0 8px, transparent 9px),
-    radial-gradient(ellipse at 75% 52%, #f7fbff 0 7px, transparent 8px),
-    radial-gradient(ellipse at 94% 40%, #fff 0 6px, transparent 7px),
-    linear-gradient(180deg, #ffffff 0%, #f7fbff 38%, #e8f1f8 76%, #cbdbe9 100%);
-  clip-path: polygon(0 42%, 5% 31%, 11% 39%, 16% 14%, 23% 27%, 29% 42%, 37% 23%, 44% 34%, 51% 8%, 59% 27%, 66% 38%, 73% 19%, 81% 31%, 88% 12%, 94% 32%, 100% 25%, 100% 67%, 96% 78%, 92% 68%, 88% 94%, 82% 72%, 75% 84%, 69% 67%, 62% 77%, 55% 65%, 48% 86%, 41% 68%, 34% 82%, 27% 64%, 20% 79%, 14% 61%, 8% 76%, 3% 61%);
-  box-shadow: inset 0 1px 1px rgba(255,255,255,.98), 0 2px 3px rgba(48,70,94,.2);
-  filter: drop-shadow(0 1px 1px rgba(40,61,82,.18));
+    radial-gradient(circle at 7% 36%, rgba(255,255,255,.98) 0 1px, transparent 2px),
+    radial-gradient(circle at 18% 68%, rgba(191,211,229,.8) 0 1px, transparent 2.2px),
+    radial-gradient(circle at 31% 27%, rgba(255,255,255,.95) 0 1.2px, transparent 2.3px),
+    radial-gradient(circle at 47% 72%, rgba(196,216,234,.78) 0 1px, transparent 2px),
+    radial-gradient(circle at 63% 31%, rgba(255,255,255,.96) 0 1.2px, transparent 2.4px),
+    radial-gradient(circle at 81% 66%, rgba(190,211,231,.8) 0 1px, transparent 2.1px),
+    radial-gradient(circle at 94% 29%, rgba(255,255,255,.98) 0 1px, transparent 2px),
+    radial-gradient(ellipse at 10% 48%, #fff 0 5px, transparent 8px),
+    radial-gradient(ellipse at 27% 37%, #f9fcff 0 6px, transparent 9px),
+    radial-gradient(ellipse at 49% 43%, #fff 0 7px, transparent 10px),
+    radial-gradient(ellipse at 72% 39%, #f8fbff 0 6px, transparent 9px),
+    radial-gradient(ellipse at 91% 46%, #fff 0 5px, transparent 8px),
+    linear-gradient(180deg, #fff 0%, #f8fbff 35%, #e8f1f8 72%, #c8d9e8 100%);
+  clip-path: polygon(0 40%, 5% 30%, 11% 38%, 16% 13%, 23% 29%, 29% 43%, 37% 21%, 44% 34%, 51% 8%, 59% 28%, 66% 38%, 73% 18%, 81% 32%, 88% 12%, 94% 31%, 100% 24%, 100% 67%, 96% 79%, 92% 68%, 88% 94%, 82% 72%, 75% 84%, 69% 67%, 62% 77%, 55% 65%, 48% 86%, 41% 68%, 34% 82%, 27% 64%, 20% 79%, 14% 61%, 8% 76%, 3% 61%);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.98),
+    inset 0 -2px 3px rgba(157,181,204,.28),
+    0 2px 3px rgba(48,70,94,.18);
+  filter: drop-shadow(0 1px 1px rgba(40,61,82,.2));
   opacity: .98;
-  transition: transform 180ms ease, opacity 180ms ease;
-}
-button:not([data-snow="off"]):hover::after {
-  transform: translateY(-1px);
-  opacity: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  button:not([data-snow="off"])::after { transition: none; }
 }
