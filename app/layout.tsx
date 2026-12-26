@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import MusicPlayer from "@/components/MusicPlayer";
 import VisitorTrackerWrapper from "@/components/VisitorTrackerWrapper";
-import SeasonalSnow from "@/components/SeasonalSnow";
 
 export const metadata: Metadata = {
   title: "REDBOX Live Attendance — Nauell Tech",
@@ -29,7 +28,6 @@ export default function RootLayout({
     <html lang="id">
       <body>
         {children}
-        <SeasonalSnow />
         <MusicPlayer />
         <VisitorTrackerWrapper />
       </body>
