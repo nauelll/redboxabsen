@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import type { CSSProperties } from "react";
 
-const flakes = Array.from({ length: 76 }, (_, i) => ({
+const flakes = Array.from({ length: 34 }, (_, i) => ({
   id: i,
   left: `${(i * 37.7 + (i % 5) * 11.3) % 100}%`,
   size: 1.5 + ((i * 13) % 42) / 10,
@@ -27,41 +27,71 @@ function FlyingSantaSleigh() {
 
 export default function SeasonalSnow() {
   useEffect(() => {
+    const root = document.documentElement;
     const finePointer = window.matchMedia("(pointer: fine)").matches;
-    const buttons = Array.from(document.querySelectorAll<HTMLElement>(
-      'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
-    ));
-    const onMove = (event: PointerEvent) => {
-      document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
-      document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const buttons = finePointer
+      ? Array.from(document.querySelectorAll<HTMLElement>(
+          'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
+        ))
+      : [];
+    let activeButton: HTMLElement | null = null;
+    let frame = 0;
+    let latestEvent: PointerEvent | null = null;
+
+    const applyPointerMove = () => {
+      frame = 0;
+      const event = latestEvent;
+      if (!event) return;
+      root.style.setProperty("--pointer-x", `${event.clientX}px`);
+      root.style.setProperty("--pointer-y", `${event.clientY}px`);
       if (!finePointer || event.pointerType !== "mouse") return;
       const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
         'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
       );
-      buttons.forEach((button) => { if (button !== target) button.style.transform = ""; });
-      if (!target) return;
-      const rect = target.getBoundingClientRect();
+      if (activeButton !== target) {
+        if (activeButton) activeButton.style.transform = "";
+        activeButton = target && buttons.includes(target) ? target : null;
+      }
+      if (!activeButton) return;
+      const rect = activeButton.getBoundingClientRect();
       const x = event.clientX - (rect.left + rect.width / 2);
       const y = event.clientY - (rect.top + rect.height / 2);
-      target.style.transform = `translate3d(${x * 0.13}px, ${y * 0.18}px, 0)`;
+      activeButton.style.transform = `translate3d(${x * 0.10}px, ${y * 0.12}px, 0)`;
     };
-    const onLeave = () => buttons.forEach((button) => { button.style.transform = ""; });
+
+    const onMove = (event: PointerEvent) => {
+      latestEvent = event;
+      if (!frame) frame = window.requestAnimationFrame(applyPointerMove);
+    };
+    const onLeave = () => {
+      if (activeButton) activeButton.style.transform = "";
+      activeButton = null;
+      latestEvent = null;
+    };
     const onDown = (event: PointerEvent) => {
-      document.documentElement.style.setProperty("--santa-x", `${event.clientX}px`);
-      document.documentElement.style.setProperty("--santa-y", `${event.clientY}px`);
-      document.documentElement.classList.remove("santa-pop-active");
-      void document.documentElement.offsetWidth;
-      document.documentElement.classList.add("santa-pop-active");
+      root.style.setProperty("--santa-x", `${event.clientX}px`);
+      root.style.setProperty("--santa-y", `${event.clientY}px`);
+      root.classList.remove("santa-pop-active");
+      void root.offsetWidth;
+      root.classList.add("santa-pop-active");
     };
-    document.addEventListener("pointermove", onMove, { passive: true });
-    document.addEventListener("pointerdown", onDown, { passive: true });
-    window.addEventListener("pointerleave", onLeave);
+
+    if (!reducedMotion) {
+      document.addEventListener("pointermove", onMove, { passive: true });
+      document.addEventListener("pointerdown", onDown, { passive: true });
+      window.addEventListener("pointerleave", onLeave);
+    } else {
+      document.addEventListener("pointerdown", onDown, { passive: true });
+    }
+
     return () => {
+      if (frame) window.cancelAnimationFrame(frame);
       document.removeEventListener("pointermove", onMove);
       document.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerleave", onLeave);
-      buttons.forEach((button) => { button.style.transform = ""; });
-      document.documentElement.classList.remove("santa-pop-active");
+      if (activeButton) activeButton.style.transform = "";
+      root.classList.remove("santa-pop-active");
     };
   }, []);
 
