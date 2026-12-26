@@ -41,9 +41,11 @@ export default function SeasonalSnow() {
       root.style.setProperty("--pointer-x", `${event.clientX}px`);
       root.style.setProperty("--pointer-y", `${event.clientY}px`);
       if (!finePointer || event.pointerType !== "mouse") return;
-      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
-        'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
-      );
+      const target = event.target instanceof HTMLElement
+        ? event.target.closest<HTMLElement>(
+            'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
+          )
+        : null;
       if (activeButton !== target) {
         if (activeButton) activeButton.style.transform = "";
         activeButton = target;
