@@ -4994,3 +4994,105 @@ select:focus-visible {
   .filters { grid-template-columns:1fr; }
   .filters .search-box { grid-column:auto; }
 }
+
+
+/* Mobile repair: prevent clipped host cards and duplicate login CTA */
+@media (max-width: 760px) {
+  /* The top masthead already has the door icon; don't repeat Portal Masuk below it. */
+  .topbar-cta { display:none !important; }
+
+  .public-host-section { min-width:0; }
+  .public-host-grid {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    gap:12px !important;
+    width:100%;
+  }
+  .public-host-card {
+    display:grid !important;
+    grid-template-columns:104px minmax(0,1fr) !important;
+    width:100%;
+    min-width:0;
+    min-height:148px !important;
+    border-radius:14px !important;
+    transform:none !important;
+  }
+  .public-host-photo {
+    min-width:0;
+    padding:10px !important;
+    display:grid;
+    place-items:center;
+  }
+  .public-host-photo .host-avatar {
+    width:84px !important;
+    height:112px !important;
+    max-width:100%;
+    border-radius:12px !important;
+    font-size:28px !important;
+  }
+  .public-host-card-copy {
+    display:flex !important;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+    gap:0;
+    min-width:0 !important;
+    padding:14px !important;
+    overflow:hidden;
+  }
+  .public-host-role {
+    max-width:100%;
+    font-size:9px !important;
+    line-height:1.35;
+    letter-spacing:.09em !important;
+    overflow-wrap:anywhere;
+  }
+  .public-host-card-copy h3 {
+    max-width:100%;
+    margin:5px 0 3px !important;
+    font-size:21px !important;
+    line-height:1.12;
+    overflow-wrap:anywhere;
+    word-break:normal;
+  }
+  .public-host-card-copy p {
+    max-width:100%;
+    margin:0 0 10px !important;
+    font-size:12px !important;
+    line-height:1.45 !important;
+    overflow-wrap:break-word;
+  }
+  .public-host-history-btn {
+    display:inline-flex !important;
+    align-self:flex-start;
+    justify-content:center;
+    width:auto;
+    max-width:100%;
+    min-height:40px;
+    padding:9px 11px !important;
+    gap:7px;
+    white-space:nowrap;
+    font-size:12px !important;
+  }
+  .public-host-history-btn svg { flex:none; }
+  .host-directory-search { box-sizing:border-box; }
+  .public-host-heading > div { min-width:0; }
+  .public-host-heading h2 { overflow-wrap:anywhere; }
+  .sidebar { position:sticky !important; top:0 !important; }
+  .main-content { min-width:0; overflow-x:clip; }
+}
+@media (max-width: 380px) {
+  .public-host-card {
+    grid-template-columns:88px minmax(0,1fr) !important;
+    min-height:136px !important;
+  }
+  .public-host-photo { padding:8px !important; }
+  .public-host-photo .host-avatar {
+    width:72px !important;
+    height:96px !important;
+  }
+  .public-host-card-copy { padding:11px !important; }
+  .public-host-card-copy h3 { font-size:19px !important; }
+  .public-host-card-copy p { font-size:11px !important; }
+  .public-host-history-btn { min-height:38px; padding:8px 9px !important; }
+}
