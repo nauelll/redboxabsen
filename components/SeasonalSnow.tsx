@@ -1,47 +1,73 @@
 "use client";
 
+import { useEffect } from "react";
 import type { CSSProperties } from "react";
 
-const flakes = Array.from({ length: 54 }, (_, i) => i);
-const bursts = [
-  { left: "14%", top: "24%", delay: "-1.2s", color: "gold" },
-  { left: "82%", top: "20%", delay: "-3.8s", color: "red" },
-  { left: "53%", top: "37%", delay: "-2.4s", color: "blue" },
-  { left: "29%", top: "53%", delay: "-4.6s", color: "pink" },
-  { left: "91%", top: "49%", delay: "-0.4s", color: "gold" },
-  { left: "67%", top: "65%", delay: "-5.5s", color: "red" },
-];
+const flakes = Array.from({ length: 76 }, (_, i) => ({
+  id: i,
+  left: `${(i * 37.7 + (i % 5) * 11.3) % 100}%`,
+  size: 1.5 + ((i * 13) % 42) / 10,
+  duration: 10 + ((i * 17) % 110) / 10,
+  delay: -((i * 29) % 160) / 10,
+  drift: -35 + ((i * 19) % 80),
+  blur: i % 5 === 0 ? 1.1 : i % 3 === 0 ? 0.55 : 0,
+  opacity: 0.34 + ((i * 7) % 60) / 100,
+}));
 
 export default function SeasonalSnow() {
+  useEffect(() => {
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const buttons = Array.from(document.querySelectorAll<HTMLElement>(
+      'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
+    ));
+    const onMove = (event: PointerEvent) => {
+      document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
+      if (!finePointer || event.pointerType !== "mouse") return;
+      const target = (event.target as HTMLElement | null)?.closest<HTMLElement>(
+        'button:not(.music-mini):not(.music-icon-btn):not(.music-play-btn):not([data-magnetic="off"]):not(:disabled)'
+      );
+      buttons.forEach((button) => { if (button !== target) button.style.transform = ""; });
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const x = event.clientX - (rect.left + rect.width / 2);
+      const y = event.clientY - (rect.top + rect.height / 2);
+      target.style.transform = `translate3d(${x * 0.13}px, ${y * 0.18}px, 0)`;
+    };
+    const onLeave = () => buttons.forEach((button) => { button.style.transform = ""; });
+    const onDown = (event: PointerEvent) => {
+      document.documentElement.style.setProperty("--touch-x", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--touch-y", `${event.clientY}px`);
+      document.documentElement.classList.remove("touch-ripple-active");
+      void document.documentElement.offsetWidth;
+      document.documentElement.classList.add("touch-ripple-active");
+    };
+    document.addEventListener("pointermove", onMove, { passive: true });
+    document.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerleave", onLeave);
+    return () => {
+      document.removeEventListener("pointermove", onMove);
+      document.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerleave", onLeave);
+      buttons.forEach((button) => { button.style.transform = ""; });
+      document.documentElement.classList.remove("touch-ripple-active");
+    };
+  }, []);
+
   return (
     <>
       <div className="seasonal-snow" aria-hidden="true">
         {flakes.map((flake) => (
-          <span className="snowflake" key={flake}>❄</span>
+          <span className="snowflake" key={flake.id} style={{
+            left: flake.left, width: `${flake.size}px`, height: `${flake.size}px`,
+            opacity: flake.opacity, filter: `blur(${flake.blur}px)`,
+            animationDuration: `${flake.duration}s`, animationDelay: `${flake.delay}s`,
+            "--snow-drift": `${flake.drift}px`,
+          } as CSSProperties} />
         ))}
       </div>
-      <div className="seasonal-fireworks" aria-hidden="true">
-        {bursts.map((burst, index) => (
-          <div
-            className={`firework-burst firework-${burst.color}`}
-            key={index}
-            style={{
-              left: burst.left,
-              top: burst.top,
-              animationDelay: burst.delay,
-            } as CSSProperties}
-          >
-            {Array.from({ length: 16 }, (_, particle) => (
-              <span
-                className="firework-particle"
-                key={particle}
-                style={{ "--angle": `${particle * 22.5}deg` } as CSSProperties}
-              />
-            ))}
-            <span className="firework-core" />
-          </div>
-        ))}
-      </div>
+      <div className="cursor-aura" aria-hidden="true" />
+      <div className="touch-ripple" aria-hidden="true" />
     </>
   );
 }
