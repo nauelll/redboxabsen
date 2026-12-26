@@ -4535,3 +4535,38 @@ html[data-theme="dark"] .public-history-filters input { background:#171b21; colo
     animation-duration: 30s;
   }
 }
+
+
+/* Snow caps resting on interactive buttons */
+button:not([data-snow="off"]) {
+  position: relative;
+}
+button:not([data-snow="off"])::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  top: -3px;
+  left: 2px;
+  right: 2px;
+  height: 10px;
+  border-radius: 9px 10px 4px 5px;
+  background:
+    radial-gradient(ellipse at 12% 72%, #fff 0 5px, transparent 5.8px),
+    radial-gradient(ellipse at 29% 40%, #fff 0 6px, transparent 6.8px),
+    radial-gradient(ellipse at 49% 65%, #fafdff 0 7px, transparent 7.8px),
+    radial-gradient(ellipse at 70% 38%, #fff 0 6px, transparent 6.8px),
+    radial-gradient(ellipse at 89% 66%, #f7fbff 0 6px, transparent 6.8px),
+    linear-gradient(180deg, #fff 0%, #edf6ff 68%, rgba(220,235,248,.92) 100%);
+  clip-path: polygon(0 45%, 8% 25%, 17% 48%, 27% 8%, 38% 42%, 50% 16%, 62% 43%, 73% 9%, 84% 42%, 94% 19%, 100% 48%, 100% 100%, 0 100%);
+  filter: drop-shadow(0 1px 2px rgba(60,85,110,.24));
+  opacity: .96;
+  transition: transform 180ms ease, opacity 180ms ease;
+}
+button:not([data-snow="off"]):hover::after {
+  transform: translateY(-1px);
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  button:not([data-snow="off"])::after { transition: none; }
+}
