@@ -36,11 +36,11 @@ export default function SeasonalSnow() {
     };
     const onLeave = () => buttons.forEach((button) => { button.style.transform = ""; });
     const onDown = (event: PointerEvent) => {
-      document.documentElement.style.setProperty("--touch-x", `${event.clientX}px`);
-      document.documentElement.style.setProperty("--touch-y", `${event.clientY}px`);
-      document.documentElement.classList.remove("touch-ripple-active");
+      document.documentElement.style.setProperty("--santa-x", `${event.clientX}px`);
+      document.documentElement.style.setProperty("--santa-y", `${event.clientY}px`);
+      document.documentElement.classList.remove("santa-pop-active");
       void document.documentElement.offsetWidth;
-      document.documentElement.classList.add("touch-ripple-active");
+      document.documentElement.classList.add("santa-pop-active");
     };
     document.addEventListener("pointermove", onMove, { passive: true });
     document.addEventListener("pointerdown", onDown, { passive: true });
@@ -50,7 +50,7 @@ export default function SeasonalSnow() {
       document.removeEventListener("pointerdown", onDown);
       window.removeEventListener("pointerleave", onLeave);
       buttons.forEach((button) => { button.style.transform = ""; });
-      document.documentElement.classList.remove("touch-ripple-active");
+      document.documentElement.classList.remove("santa-pop-active");
     };
   }, []);
 
@@ -67,7 +67,7 @@ export default function SeasonalSnow() {
         ))}
       </div>
       <div className="cursor-aura" aria-hidden="true" />
-      <div className="touch-ripple" aria-hidden="true" />
+      <div className="touch-santa" aria-hidden="true">🎅</div>
     </>
   );
 }
