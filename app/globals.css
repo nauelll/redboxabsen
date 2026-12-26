@@ -5096,3 +5096,47 @@ select:focus-visible {
   .public-host-card-copy p { font-size:11px !important; }
   .public-host-history-btn { min-height:38px; padding:8px 9px !important; }
 }
+
+
+/* Subtle REDBOX OFFICIAL wordmark motion */
+.hero-signature-title span,
+.hero-signature-title em {
+  display:inline-block;
+  background-image:linear-gradient(
+    110deg,
+    #ffffff 0%,
+    #ffffff 34%,
+    #ffd6dc 46%,
+    #e58a9b 52%,
+    #ffffff 64%,
+    #ffffff 100%
+  );
+  background-size:240% 100%;
+  background-position:100% 50%;
+  background-clip:text;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:redbox-wordmark-shine 7s ease-in-out infinite;
+}
+.hero-signature-title em {
+  animation-delay: .35s;
+}
+@keyframes redbox-wordmark-shine {
+  0%, 58%, 100% { background-position:100% 50%; }
+  78% { background-position:0% 50%; }
+}
+.hero-signature-frame {
+  animation:redbox-signature-arrive .75s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes redbox-signature-arrive {
+  from { opacity:0; transform:translateY(9px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-signature-title span,
+  .hero-signature-title em,
+  .hero-signature-frame {
+    animation:none !important;
+    background-position:100% 50%;
+  }
+}
