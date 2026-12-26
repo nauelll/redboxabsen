@@ -52,7 +52,6 @@ import {
   X,
 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import { exportAttendancePdf } from "@/lib/pdf";
 import LaunchSplash from "@/components/LaunchSplash";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import AdminMusicSettings from "@/components/AdminMusicSettings";
@@ -1047,6 +1046,7 @@ export default function Dashboard() {
         .eq("host", target)
         .order("attendance_date", { ascending: true });
       if (error) throw error;
+      const { exportAttendancePdf } = await import("@/lib/pdf");
       await exportAttendancePdf(
         (data || []) as Attendance[],
         exportStart.slice(0, 7),
