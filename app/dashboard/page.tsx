@@ -1366,6 +1366,18 @@ export default function Dashboard() {
               )}
             </button>
           ))}
+          {isAdmin && (
+            <button
+              type="button"
+              className="floating-nav-btn floating-visitor-btn"
+              onClick={() => router.push("/dashboard/visitors")}
+              aria-label="Buka statistik pengunjung website"
+              title="Pengunjung Website"
+            >
+              <span className="floating-nav-icon"><Globe2 size={20} /></span>
+              <span className="floating-nav-label">Pengunjung</span>
+            </button>
+          )}
         </nav>
         <AnimatePresence mode="wait">
           {activeTab === "music" && isAdmin && (
