@@ -1156,7 +1156,7 @@ export default function Dashboard() {
 
         <div className="side-caption">Navigasi</div>
 
-        <nav className="side-nav" aria-label="Navigasi utama">
+        <nav className={`side-nav ${isAdmin ? "admin-liquid-nav" : ""}`} aria-label="Navigasi utama">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
