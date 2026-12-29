@@ -116,7 +116,7 @@ export default function Dashboard() {
   const supabase = useMemo(() => createClient(), []);
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<NavTab>("overview");
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme, setTheme] = useState<"light" | "dark">("dark");
 
   useEffect(() => {
     const saved = window.localStorage.getItem("redbox-theme");
