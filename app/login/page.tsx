@@ -136,11 +136,6 @@ export default function LoginPage() {
                 <span>LIVE ATTENDANCE SYSTEM</span>
               </div>
             </div>
-            <div className="entry-hero">
-              <p className="entry-kicker">STUDIO OPERATIONS · 2026</p>
-              <h1>Disiplin dalam jadwal.<br /><em>Terukur dalam performa.</em></h1>
-              <p className="entry-lead">Satu tempat untuk memantau kehadiran host, melihat riwayat, dan menjaga operasional studio tetap tertata.</p>
-            </div>
             <div className="entry-showcase-foot entry-showcase-minimal-foot">
               <button
                 type="button"
