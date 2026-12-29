@@ -1388,6 +1388,126 @@ export default function Dashboard() {
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             >
+                {isAdmin && (
+                  <section className="panel entry-panel">
+                    <div className="panel-heading">
+                      <div>
+                        <p className="panel-kicker">Input Harian</p>
+                        <h3>{editingId ? "Edit Absensi" : "Tambah Absensi"}</h3>
+                      </div>
+                      <span className="panel-icon">
+                        <Plus size={18} />
+                      </span>
+                    </div>
+
+                    <form onSubmit={save} className="entry-form">
+                      <div className="form-two-col">
+                        <label>
+                          Tanggal
+                          <input
+                            type="date"
+                            value={date}
+                            onChange={(e) => setDate(e.target.value)}
+                            required
+                          />
+                        </label>
+                        <label>
+                          Nama host
+                          <select
+                            value={selectedHost}
+                            onChange={(e) => setSelectedHost(e.target.value)}
+                            disabled={activeHostNames.length === 0}
+                          >
+                            {activeHostNames.length === 0 ? (
+                              <option value="">Belum ada host</option>
+                            ) : (
+                              activeHostNames.map((h) => (
+                                <option key={h} value={h}>
+                                  {h}
+                                </option>
+                              ))
+                            )}
+                          </select>
+                        </label>
+                      </div>
+
+                      <label>
+                        Status kehadiran
+                        <div className="status-options">
+                          {STATUSES.map((s) => (
+                            <button
+                              type="button"
+                              key={s}
+                              className={`status-option ${s} ${
+                                selectedStatus === s ? "chosen" : ""
+                              }`}
+                              onClick={() => setSelectedStatus(s)}
+                            >
+                              {STATUS_LABELS[s]}
+                            </button>
+                          ))}
+                        </div>
+                      </label>
+
+                      <label>
+                        Catatan <span className="optional">(opsional)</span>
+                        <textarea
+                          value={note}
+                          onChange={(e) => setNote(e.target.value)}
+                          placeholder="Contoh: GAJI SUDAH DIBAYAR / BELUM DIBAYAR..."
+                          rows={2}
+                        />
+                      </label>
+
+                      <div className="form-actions">
+                        <motion.button
+                          type="submit"
+                          className="primary-btn"
+                          disabled={saving || activeHostNames.length === 0}
+                          whileTap={{ scale: 0.99 }}
+                        >
+                          {saving ? (
+                            <>
+                              <Loader2 size={16} className="spin-icon" />
+                              <span>Menyimpan...</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus size={16} />
+                              <span>
+                                {editingId ? "Simpan Perubahan" : "Simpan Absensi"}
+                              </span>
+                            </>
+                          )}
+                        </motion.button>
+                        {editingId && (
+                          <button
+                            type="button"
+                            className="cancel-edit-btn"
+                            onClick={cancelEdit}
+                          >
+                            <X size={15} />
+                            <span>Batal</span>
+                          </button>
+                        )}
+                      </div>
+
+                      <AnimatePresence>
+                        {message && (
+                          <motion.p
+                            className="notice"
+                            initial={{ opacity: 0, y: -4 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                          >
+                            {message}
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+                    </form>
+                  </section>
+                )}
+
               <section className="hero-panel">
                 <div className="hero-grid-pattern" />
                 <div className="hero-glow" />
@@ -1656,127 +1776,7 @@ export default function Dashboard() {
                 </section>
               </div>
 
-              <div className={`content-grid ${isAdmin ? "" : "single-col"}`}>
-                {isAdmin && (
-                  <section className="panel entry-panel">
-                    <div className="panel-heading">
-                      <div>
-                        <p className="panel-kicker">Input Harian</p>
-                        <h3>{editingId ? "Edit Absensi" : "Tambah Absensi"}</h3>
-                      </div>
-                      <span className="panel-icon">
-                        <Plus size={18} />
-                      </span>
-                    </div>
-
-                    <form onSubmit={save} className="entry-form">
-                      <div className="form-two-col">
-                        <label>
-                          Tanggal
-                          <input
-                            type="date"
-                            value={date}
-                            onChange={(e) => setDate(e.target.value)}
-                            required
-                          />
-                        </label>
-                        <label>
-                          Nama host
-                          <select
-                            value={selectedHost}
-                            onChange={(e) => setSelectedHost(e.target.value)}
-                            disabled={activeHostNames.length === 0}
-                          >
-                            {activeHostNames.length === 0 ? (
-                              <option value="">Belum ada host</option>
-                            ) : (
-                              activeHostNames.map((h) => (
-                                <option key={h} value={h}>
-                                  {h}
-                                </option>
-                              ))
-                            )}
-                          </select>
-                        </label>
-                      </div>
-
-                      <label>
-                        Status kehadiran
-                        <div className="status-options">
-                          {STATUSES.map((s) => (
-                            <button
-                              type="button"
-                              key={s}
-                              className={`status-option ${s} ${
-                                selectedStatus === s ? "chosen" : ""
-                              }`}
-                              onClick={() => setSelectedStatus(s)}
-                            >
-                              {STATUS_LABELS[s]}
-                            </button>
-                          ))}
-                        </div>
-                      </label>
-
-                      <label>
-                        Catatan <span className="optional">(opsional)</span>
-                        <textarea
-                          value={note}
-                          onChange={(e) => setNote(e.target.value)}
-                          placeholder="Contoh: GAJI SUDAH DIBAYAR / BELUM DIBAYAR..."
-                          rows={2}
-                        />
-                      </label>
-
-                      <div className="form-actions">
-                        <motion.button
-                          type="submit"
-                          className="primary-btn"
-                          disabled={saving || activeHostNames.length === 0}
-                          whileTap={{ scale: 0.99 }}
-                        >
-                          {saving ? (
-                            <>
-                              <Loader2 size={16} className="spin-icon" />
-                              <span>Menyimpan...</span>
-                            </>
-                          ) : (
-                            <>
-                              <Plus size={16} />
-                              <span>
-                                {editingId ? "Simpan Perubahan" : "Simpan Absensi"}
-                              </span>
-                            </>
-                          )}
-                        </motion.button>
-                        {editingId && (
-                          <button
-                            type="button"
-                            className="cancel-edit-btn"
-                            onClick={cancelEdit}
-                          >
-                            <X size={15} />
-                            <span>Batal</span>
-                          </button>
-                        )}
-                      </div>
-
-                      <AnimatePresence>
-                        {message && (
-                          <motion.p
-                            className="notice"
-                            initial={{ opacity: 0, y: -4 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -4 }}
-                          >
-                            {message}
-                          </motion.p>
-                        )}
-                      </AnimatePresence>
-                    </form>
-                  </section>
-                )}
-
+              <div className="content-grid single-col">
                 <section className="panel roster-panel">
                   <div className="panel-heading">
                     <div>
