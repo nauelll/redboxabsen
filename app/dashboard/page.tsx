@@ -1287,6 +1287,7 @@ export default function Dashboard() {
 
             {isAdmin ? (
               <div className="topbar-admin-actions">
+              <MusicPlayer />
               <button
                 type="button"
                 className="topbar-cta secondary"
@@ -1348,8 +1349,8 @@ export default function Dashboard() {
         </header>
 
         {/* Floating navigation: primary app sections only */}
-        <nav className="floating-bottom-nav" aria-label="Navigasi utama">
-          {navItems.filter((item) => item.id === "overview" || item.id === "hosts" || item.id === "history").map((item) => (
+        <nav className={`floating-bottom-nav ${isAdmin ? "has-admin-music" : ""}`} aria-label="Navigasi utama">
+          {navItems.filter((item) => item.id === "overview" || item.id === "hosts" || item.id === "history" || (isAdmin && item.id === "music")).map((item) => (
             <button
               key={item.id}
               type="button"
