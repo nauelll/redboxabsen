@@ -188,7 +188,7 @@ export default function MusicPlayer() {
         .music-status{margin:10px 0 0;text-align:center;font-size:10px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.58)}
         @keyframes music-wave{from{height:5px}to{height:23px}}
         @keyframes music-pop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-        @media(max-width:760px){.music-mini{height:40px;min-width:40px;padding:0 10px;border-radius:13px}.music-mini-label{display:none}.music-widget{top:calc(100% + 9px);right:0;width:min(290px,calc(100vw - 24px))}}
+        @media(max-width:760px){.music-mini{height:40px;min-width:40px;padding:0 10px;border-radius:13px}.music-mini-label{display:none}.music-widget{position:fixed;top:74px;right:12px;left:auto;bottom:auto;width:min(290px,calc(100vw - 24px));max-width:calc(100vw - 24px);z-index:1500}}
         @media(prefers-reduced-motion:reduce){.music-wave.is-playing i{animation:none;height:10px}.music-widget{animation:none}.music-mini{transition:none}}
       `}</style>
     </>
