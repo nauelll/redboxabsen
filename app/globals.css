@@ -5742,3 +5742,48 @@ html[data-theme="dark"] .floating-bottom-nav {
 }
 html[data-theme="dark"] .floating-nav-btn { color: #a8adba; }
 html[data-theme="dark"] .floating-nav-btn.active { color: #ff6577; background: rgba(255,101,119,.13); }
+
+
+/* Admin sidebar navigation — liquid glass buttons */
+.admin-liquid-nav { gap: 8px; }
+.admin-liquid-nav .side-nav-btn {
+  min-height: 48px;
+  padding: 12px 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 14px;
+  color: rgba(255,255,255,.78);
+  background: linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.13), 0 5px 16px rgba(0,0,0,.08);
+  backdrop-filter: blur(16px) saturate(1.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  transition: background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.admin-liquid-nav .side-nav-btn:hover {
+  color: #fff;
+  border-color: rgba(255,255,255,.28);
+  background: linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.07));
+  transform: translateX(3px);
+}
+.admin-liquid-nav .side-nav-btn.active {
+  color: #fff;
+  border-color: rgba(255,255,255,.32);
+  background: linear-gradient(135deg,rgba(255,255,255,.23),rgba(255,255,255,.085));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22),0 8px 22px rgba(0,0,0,.13);
+}
+.admin-liquid-nav .side-active-bg {
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 13px;
+  background: linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.055)) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.1);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+html[data-theme="dark"] .admin-liquid-nav .side-nav-btn {
+  border-color: rgba(255,255,255,.13);
+  background: linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.025));
+}
+html[data-theme="dark"] .admin-liquid-nav .side-nav-btn.active {
+  border-color: rgba(255,255,255,.25);
+  background: linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.055));
+}
