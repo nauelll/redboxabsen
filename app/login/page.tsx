@@ -129,10 +129,13 @@ export default function LoginPage() {
         >
           <div className="entry-showcase-bg" />
           <div className="entry-showcase-inner entry-showcase-minimal">
-            <div className="entry-brand">
-              <img className="entry-logo" src="/redbox-logo.png" alt="REDBOX" />
-              <div>
-                <strong>REDBOX OFFICIAL</strong>
+            <div className="entry-brand entry-brand-wave">
+              <div className="entry-audio-mark" role="img" aria-label="Animasi gelombang audio">
+                {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((bar) => (
+                  <i key={bar} style={{ animationDelay: (bar * -0.095) + "s" }} />
+                ))}
+              </div>
+              <div className="entry-brand-caption">
                 <span>LIVE ATTENDANCE SYSTEM</span>
               </div>
             </div>
