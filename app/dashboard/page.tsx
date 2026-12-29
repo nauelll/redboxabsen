@@ -1510,23 +1510,25 @@ export default function Dashboard() {
                     <span className="hero-frame-corner hero-frame-corner-tr" />
                     <span className="hero-frame-corner hero-frame-corner-bl" />
                     <span className="hero-frame-corner hero-frame-corner-br" />
-                    <div className="hero-dashboard-wave" role="img" aria-label="Animasi gelombang musik REDBOX">
+                    <div className="hero-dashboard-wave" role="img" aria-label="Gelombang musik REDBOX">
                       <span className="hero-dashboard-wave-glow" />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
-                      <i />
+                      <span className="hero-wave-bar wave-1" />
+                      <span className="hero-wave-bar wave-2" />
+                      <span className="hero-wave-bar wave-3" />
+                      <span className="hero-wave-bar wave-4" />
+                      <span className="hero-wave-bar wave-5" />
+                      <span className="hero-wave-bar wave-6" />
+                      <span className="hero-wave-bar wave-7" />
+                      <span className="hero-wave-bar wave-8" />
+                      <span className="hero-wave-bar wave-9" />
+                      <span className="hero-wave-bar wave-10" />
+                      <span className="hero-wave-bar wave-11" />
+                      <span className="hero-wave-bar wave-12" />
+                      <span className="hero-wave-bar wave-13" />
+                      <span className="hero-wave-bar wave-14" />
+                      <span className="hero-wave-bar wave-15" />
+                      <span className="hero-wave-bar wave-16" />
+                      <span className="hero-wave-bar wave-17" />
                     </div>
                   </div>
                 </div>
