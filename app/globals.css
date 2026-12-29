@@ -6504,3 +6504,54 @@ html[data-theme="dark"] .panel textarea::placeholder {
     font-size:8px;
   }
 }
+
+
+/* Mobile admin navigation: one horizontal, swipeable rail instead of squeezing buttons. */
+@media (max-width:760px) {
+  .floating-bottom-nav.has-admin-music {
+    display:flex;
+    flex-wrap:nowrap;
+    justify-content:flex-start;
+    align-items:stretch;
+    gap:6px;
+    width:min(540px,calc(100% - 20px));
+    min-height:68px;
+    padding:7px 9px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    -webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;
+    scrollbar-width:none;
+  }
+  .floating-bottom-nav.has-admin-music::-webkit-scrollbar {
+    display:none;
+    width:0;
+    height:0;
+  }
+  .floating-bottom-nav.has-admin-music > .floating-nav-btn {
+    flex:0 0 84px;
+    width:84px;
+    min-width:84px;
+    min-height:54px;
+    scroll-snap-align:center;
+    white-space:nowrap;
+  }
+  .floating-bottom-nav.has-admin-music .floating-nav-label {
+    max-width:100%;
+    overflow:hidden;
+    font-size:9.5px;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+}
+@media (max-width:380px) {
+  .floating-bottom-nav.has-admin-music {
+    width:calc(100% - 16px);
+  }
+  .floating-bottom-nav.has-admin-music > .floating-nav-btn {
+    flex-basis:78px;
+    width:78px;
+    min-width:78px;
+  }
+}
