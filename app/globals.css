@@ -6434,3 +6434,20 @@ html[data-theme="dark"] .panel textarea::placeholder {
 @media(prefers-reduced-motion:reduce) {
   .main-content * { scroll-behavior:auto!important; }
 }
+
+
+/* The dashboard is already a two-column CSS grid; content fills its own grid track. */
+.dashboard-shell > .main-content {
+  width:100%;
+  min-width:0;
+  max-width:100%;
+}
+@media(max-width:760px) {
+  .dashboard-shell {
+    display:block;
+    width:100%;
+  }
+  .dashboard-shell > .main-content {
+    width:100%;
+  }
+}
