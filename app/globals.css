@@ -4363,6 +4363,11 @@ html[data-theme="dark"] .public-history-filters input { background:#171b21; colo
     width: 100%;
     gap: 8px;
   }
+  .topbar-admin-actions > .music-mini-group {
+    grid-column: 1 / -1;
+    justify-self: end;
+    max-width: 100%;
+  }
   .topbar-admin-actions .topbar-cta {
     width: 100%;
     min-width: 0;
@@ -6456,8 +6461,9 @@ html[data-theme="dark"] .panel textarea::placeholder {
 /* Restore the music settings tab and controls in the mobile admin navigation. */
 @media (max-width:760px) {
   .floating-bottom-nav.has-admin-music {
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    width:min(520px,calc(100% - 24px));
+    grid-template-columns:repeat(5,minmax(0,1fr));
+    width:min(540px,calc(100% - 20px));
+    gap:3px;
   }
   .floating-bottom-nav.has-admin-music .floating-nav-btn {
     min-width:0;
@@ -6467,5 +6473,34 @@ html[data-theme="dark"] .panel textarea::placeholder {
     white-space:normal;
     line-height:1.15;
     text-align:center;
+  }
+}
+
+
+/* Keep all admin destinations reachable on compact screens. */
+@media (max-width:760px) {
+  .floating-bottom-nav.has-admin-music .floating-nav-btn {
+    padding-inline:2px;
+    gap:4px;
+  }
+  .floating-bottom-nav.has-admin-music .floating-nav-label {
+    font-size:9px;
+    overflow-wrap:anywhere;
+  }
+  .floating-bottom-nav.has-admin-music .floating-visitor-btn {
+    color:inherit;
+  }
+  .floating-bottom-nav.has-admin-music .floating-visitor-btn:active {
+    transform:scale(.96);
+  }
+}
+@media (max-width:380px) {
+  .floating-bottom-nav.has-admin-music {
+    width:calc(100% - 12px);
+    padding:5px;
+    gap:1px;
+  }
+  .floating-bottom-nav.has-admin-music .floating-nav-label {
+    font-size:8px;
   }
 }
