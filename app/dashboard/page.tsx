@@ -56,6 +56,7 @@ import { AnimatePresence, motion } from "motion/react";
 import LaunchSplash from "@/components/LaunchSplash";
 import AnimatedNumber from "@/components/AnimatedNumber";
 import AdminMusicSettings from "@/components/AdminMusicSettings";
+import MusicPlayer from "@/components/MusicPlayer";
 
 const STATUSES: Status[] = ["full", "four_hours", "holiday", "sick"];
 
@@ -1152,6 +1153,7 @@ export default function Dashboard() {
               onError={() => setLogoFailed(true)}
             />
           )}
+          <MusicPlayer />
         </div>
 
         <div className="side-caption">Navigasi</div>
