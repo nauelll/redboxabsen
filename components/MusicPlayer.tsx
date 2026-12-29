@@ -162,8 +162,13 @@ export default function MusicPlayer() {
       <style jsx>{`
         .music-mini,.music-widget{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1000;color:#fff;background:rgba(17,17,20,.96);border:1px solid rgba(255,255,255,.13);box-shadow:0 10px 35px rgba(0,0,0,.28);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
         .music-mini{height:48px;min-width:66px;padding:0 13px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
-        .music-mini-label{font-size:9px;font-weight:800;letter-spacing:.13em;color:rgba(255,255,255,.8)}
-        .music-widget{width:min(290px,calc(100vw - 28px));padding:13px 14px 10px;border-radius:18px}
+        .music-mini-label{display:none;font-size:9px;font-weight:800;letter-spacing:.13em;color:rgba(255,255,255,.8)}
+        :global(.sidebar-brand) .music-widget {
+          position:absolute;top:56px;right:0;width:min(290px,calc(100vw - 32px));
+          padding:13px 14px 10px;border-radius:18px;z-index:120;
+          background:rgba(24,27,34,.88);border-color:rgba(255,255,255,.2);
+          box-shadow:0 18px 48px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.16);
+        }
         .music-widget-top{display:flex;align-items:center;gap:10px;min-width:0}
         .music-track-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
         .music-track-copy strong{font-size:9px;letter-spacing:.14em;color:#ff6578}
@@ -185,7 +190,10 @@ export default function MusicPlayer() {
         .music-icon-btn:focus-visible,.music-play-btn:focus-visible{outline:2px solid #FF9AA4;outline-offset:3px}
         .music-status{margin:8px 0 0;text-align:center;font-size:10px;color:rgba(255,255,255,.55)}
         @keyframes music-wave{from{height:5px}to{height:23px}}
-        @media(max-width:480px){.music-mini{right:12px;bottom:calc(92px + env(safe-area-inset-bottom))}.music-widget{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(280px,calc(100vw - 24px))}}
+        @media(max-width:480px){
+          :global(.sidebar-brand) .music-mini{width:42px;height:42px;min-width:42px;border-radius:14px}
+          :global(.sidebar-brand) .music-widget{top:50px;right:0;width:min(280px,calc(100vw - 24px))}
+        }
         @media(prefers-reduced-motion:reduce){.music-wave.is-playing i{animation:none;height:10px}}
       `}</style>
     </>
