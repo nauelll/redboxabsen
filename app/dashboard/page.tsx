@@ -1153,7 +1153,6 @@ export default function Dashboard() {
               onError={() => setLogoFailed(true)}
             />
           )}
-          <MusicPlayer />
         </div>
 
         <div className="side-caption">Navigasi</div>
@@ -1334,14 +1333,17 @@ export default function Dashboard() {
               </button>
               </div>
             ) : (
-              <button
-                type="button"
-                className="topbar-cta"
-                onClick={() => router.push("/login")}
-              >
-                <LogIn size={15} />
-                <span>Portal Masuk</span>
-              </button>
+              <div className="topbar-public-actions">
+                <MusicPlayer />
+                <button
+                  type="button"
+                  className="topbar-cta"
+                  onClick={() => router.push("/login")}
+                >
+                  <LogIn size={15} />
+                  <span>Portal Masuk</span>
+                </button>
+              </div>
             )}
           </div>
         </header>
