@@ -5649,3 +5649,11 @@ html[data-theme="dark"] .attendance-guide-panel {
 @media (prefers-reduced-motion: reduce) {
   .today-summary-card:hover { transform:none; }
 }
+
+
+/* Restore admin utility actions on mobile; the generic CTA rule must not hide them. */
+@media (max-width: 760px) {
+  .topbar-admin-actions .topbar-cta {
+    display: inline-flex !important;
+  }
+}
