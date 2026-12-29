@@ -1510,10 +1510,24 @@ export default function Dashboard() {
                     <span className="hero-frame-corner hero-frame-corner-tr" />
                     <span className="hero-frame-corner hero-frame-corner-bl" />
                     <span className="hero-frame-corner hero-frame-corner-br" />
-                    <h2 className="hero-signature-title">
-                      <span>REDBOX</span>
-                      <em>OFFICIAL</em>
-                    </h2>
+                    <div className="hero-dashboard-wave" role="img" aria-label="Animasi gelombang musik REDBOX">
+                      <span className="hero-dashboard-wave-glow" />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                      <i />
+                    </div>
                   </div>
                 </div>
                 {isAdmin && <div className="hero-actions">
