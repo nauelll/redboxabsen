@@ -5657,3 +5657,88 @@ html[data-theme="dark"] .attendance-guide-panel {
     display: inline-flex !important;
   }
 }
+
+
+/* Floating bottom navigation for the three primary sections */
+.floating-bottom-nav { display: none; }
+@media (max-width: 760px) {
+  .floating-bottom-nav {
+    position: fixed;
+    z-index: 1000;
+    left: 50%;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    width: min(430px, calc(100% - 28px));
+    min-height: 68px;
+    padding: 7px;
+    gap: 5px;
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 22px;
+    background: rgba(255,255,255,.88);
+    box-shadow: 0 12px 38px rgba(20,25,38,.18), 0 2px 8px rgba(20,25,38,.08);
+    backdrop-filter: blur(22px) saturate(1.5);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  }
+  .floating-nav-btn {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 54px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 3px;
+    border: 0;
+    border-radius: 16px;
+    color: #737987;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    transition: color .2s ease, background .2s ease, transform .2s ease;
+  }
+  .floating-nav-btn:active { transform: scale(.96); }
+  .floating-nav-btn.active {
+    color: #c51f32;
+    background: rgba(197,31,50,.09);
+  }
+  .floating-nav-icon { display: flex; align-items: center; justify-content: center; }
+  .floating-nav-icon svg { width: 20px; height: 20px; stroke-width: 2.15; }
+  .floating-nav-label {
+    max-width: 100%;
+    overflow: hidden;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .floating-nav-btn .nav-count-badge {
+    position: absolute;
+    top: 1px;
+    right: calc(50% - 25px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border: 2px solid rgba(255,255,255,.95);
+    border-radius: 99px;
+    font-size: 9px;
+    line-height: 12px;
+  }
+  .main-content { padding-bottom: 108px !important; }
+  .mobile-tabs { display: none !important; }
+}
+@media (max-width: 380px) {
+  .floating-bottom-nav { width: calc(100% - 20px); bottom: max(8px, env(safe-area-inset-bottom)); min-height: 64px; }
+  .floating-nav-label { font-size: 9px; }
+}
+html[data-theme="dark"] .floating-bottom-nav {
+  background: rgba(24,27,34,.9);
+  border-color: rgba(255,255,255,.1);
+  box-shadow: 0 12px 38px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] .floating-nav-btn { color: #a8adba; }
+html[data-theme="dark"] .floating-nav-btn.active { color: #ff6577; background: rgba(255,101,119,.13); }
