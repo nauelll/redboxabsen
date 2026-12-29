@@ -185,7 +185,7 @@ export default function MusicPlayer() {
         .music-icon-btn:focus-visible,.music-play-btn:focus-visible{outline:2px solid #FF9AA4;outline-offset:3px}
         .music-status{margin:8px 0 0;text-align:center;font-size:10px;color:rgba(255,255,255,.55)}
         @keyframes music-wave{from{height:5px}to{height:23px}}
-        @media(max-width:480px){.music-mini{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.music-widget{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(280px,calc(100vw - 24px))}}
+        @media(max-width:480px){.music-mini{right:12px;bottom:calc(92px + env(safe-area-inset-bottom))}.music-widget{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:min(280px,calc(100vw - 24px))}}
         @media(prefers-reduced-motion:reduce){.music-wave.is-playing i{animation:none;height:10px}}
       `}</style>
     </>
