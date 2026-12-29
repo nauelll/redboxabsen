@@ -123,13 +123,26 @@ export default function MusicPlayer() {
         onError={() => { setPlaying(false); setAudioError(true); }} />
 
       {!expanded ? (
-        <button className="music-mini" type="button" onClick={() => setExpanded(true)}
-          aria-label="Buka pemutar musik" title="Buka pemutar musik">
-          <span className={`music-wave ${playing ? "is-playing" : ""}`} aria-hidden="true">
-            {[0, 1, 2, 3, 4].map((bar) => <i key={bar} />)}
-          </span>
-          <span className="music-mini-label">MUSIC</span>
-        </button>
+        <div className="music-mini-group" aria-label="Kontrol musik">
+          <button className="music-mini" type="button" onClick={togglePlayback}
+            aria-label={playing ? "Jeda musik" : "Putar musik"} title={playing ? "Jeda musik" : "Putar musik"}>
+            <span className={`music-wave ${playing ? "is-playing" : ""}`} aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((bar) => <i key={bar} />)}
+            </span>
+            <span className="music-mini-label">{playing ? "PAUSE" : "PLAY"}</span>
+            {playing ? <Pause size={14} /> : <Play size={14} fill="currentColor" />}
+          </button>
+          {tracks.length > 1 && (
+            <button className="music-mini-next" type="button" onClick={() => changeTrack(1)}
+              aria-label="Putar lagu selanjutnya" title="Lagu selanjutnya">
+              <SkipForward size={16} />
+            </button>
+          )}
+          <button className="music-mini-expand" type="button" onClick={() => setExpanded(true)}
+            aria-label="Buka kontrol musik lengkap" title="Kontrol musik lengkap">
+            <ChevronDown size={15} />
+          </button>
+        </div>
       ) : (
         <section className="music-widget" aria-label="Pemutar musik REDBOX">
           <div className="music-widget-top">
@@ -160,8 +173,12 @@ export default function MusicPlayer() {
       )}
 
       <style jsx>{`
-        .music-mini,.music-widget{color:#fff;border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(38,42,52,.96),rgba(17,19,25,.94));box-shadow:0 8px 24px rgba(18,20,28,.2),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
-        .music-mini{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:44px;padding:0 12px;border-radius:14px;cursor:pointer;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+        .music-mini,.music-mini-next,.music-mini-expand,.music-widget{color:#fff;border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(38,42,52,.96),rgba(17,19,25,.94));box-shadow:0 8px 24px rgba(18,20,28,.2),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
+        .music-mini-group{display:flex;align-items:center;gap:5px}
+        .music-mini{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;min-width:44px;padding:0 11px;border-radius:14px;cursor:pointer;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+        .music-mini-next,.music-mini-expand{display:grid;place-items:center;width:38px;height:42px;border-radius:13px;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
+        .music-mini-next:hover,.music-mini-expand:hover{transform:translateY(-2px);border-color:rgba(255,111,130,.55);background:rgba(255,255,255,.12)}
+        .music-mini:focus-visible,.music-mini-next:focus-visible,.music-mini-expand:focus-visible{outline:2px solid #FF9AA4;outline-offset:3px}
         .music-mini::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 0%,rgba(255,91,112,.28),transparent 68%);pointer-events:none}
         .music-mini:hover{transform:translateY(-2px);border-color:rgba(255,111,130,.55);box-shadow:0 10px 26px rgba(198,40,54,.2),inset 0 1px 0 rgba(255,255,255,.18)}
         .music-mini-label{display:inline;font-size:9px;font-weight:850;letter-spacing:.12em;color:rgba(255,255,255,.86)}
@@ -188,7 +205,7 @@ export default function MusicPlayer() {
         .music-status{margin:10px 0 0;text-align:center;font-size:10px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.58)}
         @keyframes music-wave{from{height:5px}to{height:23px}}
         @keyframes music-pop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
-        @media(max-width:760px){.music-mini{height:40px;min-width:40px;padding:0 10px;border-radius:13px}.music-mini-label{display:none}.music-widget{position:fixed;top:74px;right:12px;left:auto;bottom:auto;width:min(290px,calc(100vw - 24px));max-width:calc(100vw - 24px);z-index:1500}}
+        @media(max-width:760px){.music-mini{height:40px;min-width:40px;padding:0 9px;border-radius:13px}.music-mini-label{display:none}.music-mini-next,.music-mini-expand{height:40px;width:36px}.music-widget{position:fixed;top:74px;right:12px;left:auto;bottom:auto;width:min(290px,calc(100vw - 24px));max-width:calc(100vw - 24px);z-index:1500}}
         @media(prefers-reduced-motion:reduce){.music-wave.is-playing i{animation:none;height:10px}.music-widget{animation:none}.music-mini{transition:none}}
       `}</style>
     </>
