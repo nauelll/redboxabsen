@@ -6451,3 +6451,21 @@ html[data-theme="dark"] .panel textarea::placeholder {
     width:100%;
   }
 }
+
+
+/* Restore the music settings tab and controls in the mobile admin navigation. */
+@media (max-width:760px) {
+  .floating-bottom-nav.has-admin-music {
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    width:min(520px,calc(100% - 24px));
+  }
+  .floating-bottom-nav.has-admin-music .floating-nav-btn {
+    min-width:0;
+    padding-inline:4px;
+  }
+  .floating-bottom-nav.has-admin-music .floating-nav-label {
+    white-space:normal;
+    line-height:1.15;
+    text-align:center;
+  }
+}
