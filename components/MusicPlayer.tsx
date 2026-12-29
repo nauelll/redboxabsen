@@ -133,10 +133,16 @@ export default function MusicPlayer() {
             {playing ? <Pause size={14} /> : <Play size={14} fill="currentColor" />}
           </button>
           {tracks.length > 1 && (
-            <button className="music-mini-next" type="button" onClick={() => changeTrack(1)}
-              aria-label="Putar lagu selanjutnya" title="Lagu selanjutnya">
-              <SkipForward size={16} />
-            </button>
+            <>
+              <button className="music-mini-next" type="button" onClick={() => changeTrack(-1)}
+                aria-label="Putar lagu sebelumnya" title="Lagu sebelumnya">
+                <SkipBack size={16} />
+              </button>
+              <button className="music-mini-next" type="button" onClick={() => changeTrack(1)}
+                aria-label="Putar lagu selanjutnya" title="Lagu selanjutnya">
+                <SkipForward size={16} />
+              </button>
+            </>
           )}
           <button className="music-mini-expand" type="button" onClick={() => setExpanded(true)}
             aria-label="Buka kontrol musik lengkap" title="Kontrol musik lengkap">
@@ -174,7 +180,7 @@ export default function MusicPlayer() {
 
       <style jsx>{`
         .music-mini,.music-mini-next,.music-mini-expand,.music-widget{color:#fff;border:1px solid rgba(255,255,255,.16);background:linear-gradient(145deg,rgba(38,42,52,.96),rgba(17,19,25,.94));box-shadow:0 8px 24px rgba(18,20,28,.2),inset 0 1px 0 rgba(255,255,255,.13);backdrop-filter:blur(22px) saturate(1.45);-webkit-backdrop-filter:blur(22px) saturate(1.45)}
-        .music-mini-group{display:flex;align-items:center;gap:5px}
+        .music-mini-group{position:relative;z-index:20;display:flex;align-items:center;gap:5px}
         .music-mini{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;height:42px;min-width:44px;padding:0 11px;border-radius:14px;cursor:pointer;overflow:hidden;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
         .music-mini-next,.music-mini-expand{display:grid;place-items:center;width:38px;height:42px;border-radius:13px;cursor:pointer;transition:transform .2s ease,border-color .2s ease,background .2s ease}
         .music-mini-next:hover,.music-mini-expand:hover{transform:translateY(-2px);border-color:rgba(255,111,130,.55);background:rgba(255,255,255,.12)}
