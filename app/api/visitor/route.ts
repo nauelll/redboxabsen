@@ -16,7 +16,7 @@ function getAdminClient() {
 function getDevice(ua: string) {
   const value = ua.toLowerCase();
   const device = /ipad|tablet/.test(value) ? "Tablet" : /mobile|android|iphone/.test(value) ? "Mobile" : "Desktop";
-  const browser = /edg\\//.test(value) ? "Edge" : /chrome\\//.test(value) ? "Chrome" : /firefox\\//.test(value) ? "Firefox" : /safari\\//.test(value) && !/chrome\\//.test(value) ? "Safari" : "Lainnya";
+  const browser = /edg\//.test(value) ? "Edge" : /chrome\//.test(value) ? "Chrome" : /firefox\//.test(value) ? "Firefox" : /safari\//.test(value) && !/chrome\//.test(value) ? "Safari" : "Lainnya";
   const os = /android/.test(value) ? "Android" : /iphone|ipad|ios/.test(value) ? "iOS" : /windows/.test(value) ? "Windows" : /mac os/.test(value) ? "macOS" : /linux/.test(value) ? "Linux" : "Lainnya";
   return { device, browser, os };
 }
