@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import MusicPlayer from "@/components/MusicPlayer";
 import VisitorTrackerWrapper from "@/components/VisitorTrackerWrapper";
 
 export const metadata: Metadata = {
@@ -28,7 +27,6 @@ export default function RootLayout({
     <html lang="id">
       <body>
         {children}
-        <MusicPlayer />
         <VisitorTrackerWrapper />
       </body>
     </html>
