@@ -1344,36 +1344,25 @@ export default function Dashboard() {
           </div>
         </header>
 
-        {/* Mobile Tab Switcher */}
-        <div className="mobile-tabs" role="tablist" aria-label="Menu halaman">
-          {navItems.map((item) => (
+        {/* Floating navigation: primary app sections only */}
+        <nav className="floating-bottom-nav" aria-label="Navigasi utama">
+          {navItems.filter((item) => item.id === "overview" || item.id === "hosts" || item.id === "history").map((item) => (
             <button
               key={item.id}
               type="button"
               role="tab"
               aria-selected={activeTab === item.id}
               onClick={() => setActiveTab(item.id)}
-              className={`mobile-tab-btn ${activeTab === item.id ? "active" : ""}`}
+              className={`floating-nav-btn ${activeTab === item.id ? "active" : ""}`}
             >
-              {item.icon}
-              <span>{item.label}</span>
+              <span className="floating-nav-icon">{item.icon}</span>
+              <span className="floating-nav-label">{item.label}</span>
               {item.badge !== undefined && (
                 <span className="nav-count-badge tabular-nums">{item.badge}</span>
               )}
             </button>
           ))}
-          {isAdmin && (
-            <button
-              type="button"
-              onClick={() => router.push("/dashboard/visitors")}
-              className="mobile-tab-btn"
-            >
-              <Globe2 size={17} />
-              <span>Pengunjung Website</span>
-            </button>
-          )}
-        </div>
-
+        </nav>
         <AnimatePresence mode="wait">
           {activeTab === "music" && isAdmin && (
             <motion.div key="tab-music" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.24 }}>
