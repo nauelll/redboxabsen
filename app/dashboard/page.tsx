@@ -34,8 +34,7 @@ import {
   Globe2,
   ImagePlus,
   Loader2,
-  LogIn,
-  DoorOpen,
+  UserRound,
   LogOut,
   Music2,
   Palmtree,
@@ -1249,7 +1248,7 @@ export default function Dashboard() {
               aria-label="Masuk admin"
               title="Masuk admin"
             >
-              <DoorOpen size={19} strokeWidth={2} />
+              <UserRound size={20} strokeWidth={2.1} />
             </button>
           )}
         </div>
@@ -1340,7 +1339,7 @@ export default function Dashboard() {
                   className="topbar-cta"
                   onClick={() => router.push("/login")}
                 >
-                  <LogIn size={15} />
+                  <UserRound size={16} />
                   <span>Portal Masuk</span>
                 </button>
               </div>
