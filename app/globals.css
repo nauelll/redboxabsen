@@ -5787,3 +5787,32 @@ html[data-theme="dark"] .admin-liquid-nav .side-nav-btn.active {
   border-color: rgba(255,255,255,.25);
   background: linear-gradient(135deg,rgba(255,255,255,.19),rgba(255,255,255,.055));
 }
+
+
+/* Public topbar actions: music control sits directly beside the admin portal button. */
+.topbar-public-actions {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  flex: 0 0 auto;
+}
+.topbar-public-actions .topbar-cta {
+  min-height: 42px;
+  border-radius: 13px;
+  box-shadow: 0 7px 20px rgba(197,31,50,.13), inset 0 1px 0 rgba(255,255,255,.22);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.topbar-public-actions .topbar-cta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 11px 24px rgba(197,31,50,.2), inset 0 1px 0 rgba(255,255,255,.25);
+}
+@media (max-width: 760px) {
+  .topbar-public-actions { gap: 7px; }
+  .topbar-public-actions .topbar-cta { min-height: 40px; padding-inline: 11px; }
+}
+@media (max-width: 390px) {
+  .topbar-public-actions { gap: 6px; }
+  .topbar-public-actions .topbar-cta span { font-size: 11px; }
+}
